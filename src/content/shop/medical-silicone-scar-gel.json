@@ -1,0 +1,23 @@
+{
+  "order": 1,
+  "name": "Medical Silicone Scar Gel",
+  "category": "Scar Care",
+  "price": 68,
+  "badge": "Bestseller",
+  "shortDescription": "Fast-drying 100% medical-grade silicone gel to soften, flatten and fade surgical scars.",
+  "description": "Formulated for post-surgical incisions once sutures are removed and the skin surface has closed. Forms a breathable, waterproof silicone barrier that maintains hydration and supports smoother scar maturation.",
+  "details": [
+    "30g airless tube (approx. 8–10 weeks of twice-daily use)",
+    "Fragrance-free, non-comedogenic and suitable for sensitive skin",
+    "Dries clear within minutes — safe under clothing or sunscreen",
+    "Recommended from 2–3 weeks post-op as advised by your surgeon"
+  ],
+  "variants": [
+    "15g",
+    "30g",
+    "50g"
+  ],
+  "variantLabel": "Size",
+  "visual": "serum",
+  "sku": "MK-SCAR-01"
+}

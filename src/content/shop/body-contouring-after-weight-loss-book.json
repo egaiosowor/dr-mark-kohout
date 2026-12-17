@@ -1,0 +1,21 @@
+{
+  "order": 12,
+  "name": "Body Contouring After Weight Loss",
+  "category": "Books",
+  "price": 36,
+  "shortDescription": "A practical patient reference on abdominoplasty, lower body lift, arm and thigh surgery following major weight loss.",
+  "description": "Addresses the physical and practical realities of excess skin surgery after bariatric or lifestyle weight loss. Explores staging multiple procedures, nutritional readiness, compression garments and realistic scar expectations.",
+  "details": [
+    "196 pages with illustrated procedure comparisons and recovery checklists",
+    "Covers abdominoplasty, 360 body lift, brachioplasty and thigh lift surgery",
+    "Includes guidance on weight stability, nutrition and Medicare eligibility",
+    "Available in Paperback and PDF eBook formats"
+  ],
+  "variants": [
+    "Paperback",
+    "eBook (PDF)"
+  ],
+  "variantLabel": "Format",
+  "visual": "book",
+  "sku": "MK-BOOK-03"
+}

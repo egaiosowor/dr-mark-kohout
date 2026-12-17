@@ -1,0 +1,24 @@
+{
+  "order": 4,
+  "name": "Abdominal Compression Binder",
+  "category": "Post-Op Garments",
+  "price": 145,
+  "shortDescription": "Three-panel adjustable medical binder for abdominoplasty and liposuction support.",
+  "description": "Provides targeted, even compression across the abdominal wall following tummy tuck or torso liposuction. Multi-panel construction prevents rolling while allowing customised tension as swelling subsides.",
+  "details": [
+    "Breathable cotton-lined interior for comfortable all-day wear",
+    "3-panel Velcro closure adapts smoothly as swelling decreases",
+    "Low-profile silhouette fits discreetly beneath loose clothing",
+    "23 cm height suitable for most torso lengths"
+  ],
+  "variants": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "variantLabel": "Size",
+  "visual": "binder",
+  "sku": "MK-GARM-02"
+}

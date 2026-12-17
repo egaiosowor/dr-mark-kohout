@@ -1,0 +1,229 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/ui/Section.astro';
+import Button from '../../components/ui/Button.astro';
+import ShopProductVisual from '../../components/ShopProductVisual.astro';
+import { formatAud, type ShopProduct } from '../../data/shop';
+
+export async function getStaticPaths() {
+  const shopProducts: ShopProduct[] = (await getCollection('shop'))
+    .sort((a, b) => a.data.order - b.data.order)
+    .map((entry) => ({ slug: entry.id, ...entry.data }));
+  return shopProducts.map((product) => ({
+    params: { slug: product.slug },
+    props: { product, shopProducts },
+  }));
+}
+
+const { product, shopProducts } = Astro.props as {
+  product: ShopProduct;
+  shopProducts: ShopProduct[];
+};
+
+const related = shopProducts
+  .filter((p) => p.slug !== product.slug)
+  .sort((a, b) => Number(b.category === product.category) - Number(a.category === product.category))
+  .slice(0, 3);
+---
+<Base shop title={`${product.name} — Clinic Shop`} description={product.shortDescription}>
+  <Section class="pt-8 max-[800px]:pt-6">
+    <div class="mb-6">
+      <a
+        href="/shop"
+        class="inline-flex items-center gap-2 font-sub text-[0.88rem] font-semibold text-navy no-underline transition-colors duration-200 hover:text-teal"
+      >
+        <span aria-hidden="true">&larr;</span>
+        Back to Shop
+      </a>
+    </div>
+
+    <!-- Product detail grid -->
+    <div class="grid grid-cols-[1fr_1.1fr] items-start gap-12 max-[860px]:grid-cols-1 max-[860px]:gap-8">
+      <div class="relative">
+        <ShopProductVisual visual={product.visual} image={product.image} name={product.name} size="detail" />
+        {product.badge && (
+          <span class="absolute top-4 left-4 rounded-full bg-navy/90 px-3.5 py-1.5 font-sub text-[0.72rem] font-semibold tracking-[0.06em] text-white uppercase">
+            {product.badge}
+          </span>
+        )}
+      </div>
+
+      <div>
+        <span class="font-sub text-[0.76rem] font-semibold tracking-[0.14em] text-teal uppercase">
+          {product.category} &middot; {product.sku}
+        </span>
+        <h1 class="mt-2 mb-3 text-[clamp(2rem,3.6vw,2.9rem)] leading-[1.12]">{product.name}</h1>
+
+        <div class="mb-5 flex items-baseline gap-3">
+          <span class="font-display text-[2rem] leading-none font-bold text-navy">
+            {formatAud(product.price)} AUD
+          </span>
+          {product.compareAtPrice && (
+            <span class="text-[1rem] text-muted line-through">
+              {formatAud(product.compareAtPrice)} AUD
+            </span>
+          )}
+        </div>
+
+        <p class="mt-0 mb-6 text-[1rem] leading-[1.7] text-muted">
+          {product.description}
+        </p>
+
+        {/* Variant selector */}
+        {product.variants && product.variants.length > 0 && (
+          <div class="mb-6">
+            <p class="mt-0 mb-2.5 font-sub text-[0.8rem] font-semibold tracking-[0.08em] text-navy uppercase">
+              {product.variantLabel ?? 'Option'}
+            </p>
+            <div class="flex flex-wrap gap-2" id="variant-group">
+              {product.variants.map((v, idx) => (
+                <button
+                  type="button"
+                  data-variant-opt={v}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  class:list={[
+                    'cursor-pointer rounded-full border px-4 py-2 font-sub text-[0.82rem] font-semibold transition-colors duration-150',
+                    idx === 0
+                      ? 'border-navy bg-navy text-white'
+                      : 'border-champagne bg-white text-navy hover:border-teal hover:text-teal',
+                  ]}
+                >
+                  {v}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Quantity + Add to cart */}
+        <div class="mb-8 flex flex-wrap items-center gap-3">
+          <div class="inline-flex items-center rounded-full border border-champagne bg-white">
+            <button
+              type="button"
+              id="qty-dec"
+              aria-label="Decrease quantity"
+              class="grid size-11 cursor-pointer place-items-center border-0 bg-transparent text-lg text-navy hover:text-teal"
+            >
+              &minus;
+            </button>
+            <span id="qty-value" class="min-w-8 text-center font-sub text-[0.95rem] font-semibold text-navy">
+              1
+            </span>
+            <button
+              type="button"
+              id="qty-inc"
+              aria-label="Increase quantity"
+              class="grid size-11 cursor-pointer place-items-center border-0 bg-transparent text-lg text-navy hover:text-teal"
+            >
+              +
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="detail-add-btn"
+            data-slug={product.slug}
+            data-name={product.name}
+            data-price={String(product.price)}
+            data-initial-variant={product.variants?.[0] ?? ''}
+            class="flex-1 cursor-pointer rounded-full border border-teal bg-teal px-7 py-3.5 font-sub text-[0.92rem] font-semibold tracking-[0.03em] text-white transition-colors duration-200 hover:border-navy hover:bg-navy"
+          >
+            Add to cart &mdash; {formatAud(product.price)}
+          </button>
+        </div>
+
+        {/* Details */}
+        <div class="border-t border-champagne/60 pt-6">
+          <h2 class="mt-0 mb-3 font-sub text-[0.82rem] font-semibold tracking-[0.12em] text-teal uppercase">
+            Key Details
+          </h2>
+          <ul class="m-0 space-y-2 pl-5 text-[0.94rem] leading-[1.65] text-charcoal">
+            {product.details.map((d) => <li>{d}</li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Related products -->
+  <Section tone="alt" class="border-t border-champagne/40">
+    <div class="grid grid-cols-[1fr_auto] items-end gap-x-6 gap-y-10 max-[640px]:grid-cols-1 max-[640px]:gap-y-8">
+      <h2 class="m-0 text-[clamp(1.75rem,3vw,2.4rem)]">You may also need</h2>
+      <div class="col-span-full grid grid-cols-3 gap-6 max-[960px]:grid-cols-2 max-[640px]:grid-cols-1">
+        {related.map((item) => (
+          <article class="flex flex-col overflow-hidden rounded-brand border border-champagne/75 bg-white">
+            <a href={`/shop/${item.slug}`} class="block overflow-hidden no-underline">
+              <ShopProductVisual visual={item.visual} image={item.image} name={item.name} />
+            </a>
+            <div class="flex flex-1 flex-col p-5">
+              <span class="font-sub text-[0.72rem] font-semibold tracking-[0.12em] text-teal uppercase">
+                {item.category}
+              </span>
+              <h3 class="mt-1 mb-2 font-display text-[1.35rem] leading-[1.2] font-bold text-navy">
+                <a href={`/shop/${item.slug}`} class="no-underline">{item.name}</a>
+              </h3>
+              <div class="mt-auto flex items-center justify-between pt-3">
+                <span class="font-display text-[1.35rem] font-bold text-navy">{formatAud(item.price)}</span>
+                <a href={`/shop/${item.slug}`} class="font-sub text-[0.82rem] font-semibold text-teal no-underline hover:text-navy">
+                  View &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="col-start-2 row-start-1 max-[640px]:col-start-1 max-[640px]:row-start-auto max-[640px]:justify-self-center">
+        <Button href="/shop" variant="ghost">View all products</Button>
+      </div>
+    </div>
+  </Section>
+</Base>
+
+<script>
+  const variantBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-variant-opt]'));
+  const qtyDec = document.getElementById('qty-dec');
+  const qtyInc = document.getElementById('qty-inc');
+  const qtyVal = document.getElementById('qty-value');
+  const addBtn = document.getElementById('detail-add-btn') as HTMLButtonElement | null;
+
+  let selectedVariant = addBtn?.dataset.initialVariant ?? '';
+  let qty = 1;
+
+  for (const btn of variantBtns) {
+    btn.addEventListener('click', () => {
+      selectedVariant = btn.dataset.variantOpt ?? '';
+      for (const b of variantBtns) {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('border-navy', active);
+        b.classList.toggle('bg-navy', active);
+        b.classList.toggle('text-white', active);
+        b.classList.toggle('border-champagne', !active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('text-navy', !active);
+      }
+    });
+  }
+
+  qtyDec?.addEventListener('click', () => {
+    if (qty > 1) {
+      qty -= 1;
+      if (qtyVal) qtyVal.textContent = String(qty);
+    }
+  });
+
+  qtyInc?.addEventListener('click', () => {
+    if (qty < 10) {
+      qty += 1;
+      if (qtyVal) qtyVal.textContent = String(qty);
+    }
+  });
+
+  addBtn?.addEventListener('click', () => {
+    const slug = addBtn.dataset.slug ?? '';
+    const name = addBtn.dataset.name ?? '';
+    const price = Number(addBtn.dataset.price ?? 0);
+    window.__mkShopCart?.add({ slug, name, price, variant: selectedVariant }, qty);
+  });
+</script>

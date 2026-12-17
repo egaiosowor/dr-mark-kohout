@@ -1,0 +1,20 @@
+{
+  "order": 8,
+  "name": "Arnica & Bromelain Recovery Balm",
+  "category": "Clinical Skincare",
+  "price": 48,
+  "shortDescription": "Soothing botanical recovery balm designed for intact skin around bruised or tender post-op areas.",
+  "description": "A rich yet fast-absorbing balm combining arnica montana, bromelain and bisabolol to comfort bruised, tight skin surrounding surgical sites (apply to intact skin only, away from open incisions).",
+  "details": [
+    "50 ml frosted glass jar",
+    "Contains arnica montana, bromelain and soothing bisabolol",
+    "Fragrance-free and paraben-free",
+    "For external use on intact skin only"
+  ],
+  "variants": [
+    "50ml"
+  ],
+  "variantLabel": "Volume",
+  "visual": "balm",
+  "sku": "MK-SKIN-03"
+}

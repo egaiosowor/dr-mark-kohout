@@ -1,0 +1,20 @@
+{
+  "order": 6,
+  "name": "Gentle Barrier Repair Cleanser",
+  "category": "Clinical Skincare",
+  "price": 54,
+  "shortDescription": "Soap-free, pH-balanced cream cleanser formulated for delicate pre- and post-procedure skin.",
+  "description": "Removes impurities without stripping essential lipids. Enriched with ceramides, panthenol and colloidal oat extract to calm tightness and redness after facial procedures.",
+  "details": [
+    "200 ml pump bottle",
+    "Free from fragrance, essential oils, sulphates and alcohol",
+    "Dermatologically tested for compromised and reactive skin",
+    "Suitable for morning and evening use"
+  ],
+  "variants": [
+    "200ml"
+  ],
+  "variantLabel": "Volume",
+  "visual": "cleanser",
+  "sku": "MK-SKIN-01"
+}

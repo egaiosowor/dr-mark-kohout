@@ -1,0 +1,22 @@
+{
+  "order": 9,
+  "name": "Complete Post-Surgery Recovery Kit",
+  "category": "Recovery Kits",
+  "price": 195,
+  "compareAtPrice": 220,
+  "badge": "Save $25",
+  "shortDescription": "Curated four-piece post-operative essentials kit in a reusable cotton travel pouch.",
+  "description": "Everything patients most frequently ask for during the first six weeks of healing, bundled together in a lined clinic pouch. Includes our Medical Silicone Scar Gel (30g), Mineral SPF 50+ Shield, Barrier Repair Cleanser and Arnica Recovery Balm.",
+  "details": [
+    "Medical Silicone Scar Gel (30g)",
+    "Mineral SPF 50+ Scar & Face Shield (50ml)",
+    "Gentle Barrier Repair Cleanser (200ml)",
+    "Arnica & Bromelain Recovery Balm (50ml) + linen travel pouch"
+  ],
+  "variants": [
+    "Standard Kit"
+  ],
+  "variantLabel": "Edition",
+  "visual": "kit",
+  "sku": "MK-KIT-01"
+}

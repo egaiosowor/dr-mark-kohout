@@ -1,0 +1,65 @@
+---
+import Container from './ui/Container.astro';
+---
+<header class="sticky top-0 z-50 border-b border-champagne/30 bg-navy">
+  <Container class="flex min-h-[84px] flex-wrap items-center justify-between gap-x-6 gap-y-3 py-3">
+    <a href="/" aria-label="Dr Mark Kohout home" class="shrink-0">
+      <img src="/logo.png" alt="Dr Mark Kohout" height="56" class="h-14 w-auto max-[560px]:h-12" />
+    </a>
+
+    <form
+      id="shop-nav-search-form"
+      action="/shop"
+      method="get"
+      role="search"
+      class="relative mx-auto w-full max-w-[520px] flex-1 max-[720px]:order-3 max-[720px]:max-w-none max-[720px]:basis-full"
+    >
+      <label for="shop-nav-search" class="sr-only">Search products, brands and categories</label>
+      <input
+        id="shop-nav-search"
+        name="q"
+        type="search"
+        placeholder="Search products, brands & categories"
+        autocomplete="off"
+        class="w-full rounded-lg border border-transparent bg-[#f4f5f6] py-2.5 pr-12 pl-4 font-body text-[0.92rem] text-navy placeholder:text-[#6b7280] focus:border-teal focus:bg-white focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+      />
+      <button
+        type="submit"
+        aria-label="Search shop"
+        class="absolute top-1/2 right-2 grid size-8 -translate-y-1/2 cursor-pointer place-items-center rounded-md border-0 bg-transparent text-navy transition-colors hover:text-teal"
+      >
+        <svg viewBox="0 0 24 24" class="size-[19px]" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5" />
+          <path d="m20 20-3.8-3.8" />
+        </svg>
+      </button>
+    </form>
+
+    <button
+      type="button"
+      data-cart-open
+      aria-label="Open cart"
+      class="inline-flex shrink-0 cursor-pointer items-center gap-2 border-0 bg-transparent p-1 font-sub text-[0.9rem] font-semibold text-white transition-colors duration-200 hover:text-champagne"
+    >
+      <span>Cart</span>
+      <span class="relative inline-flex">
+        <svg viewBox="0 0 24 24" class="size-[21px]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m15 11-1 9" />
+          <path d="m19 11-4-7" />
+          <path d="M2 11h20" />
+          <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4" />
+          <path d="M4.5 15.5h15" />
+          <path d="m5 11 4-7" />
+          <path d="m9 11 1 9" />
+        </svg>
+        <span
+          data-cart-count
+          hidden
+          class="absolute -top-2 -right-2 grid min-w-[18px] place-items-center rounded-full bg-teal px-1 py-0.5 text-[0.68rem] leading-none font-bold text-white"
+        >
+          0
+        </span>
+      </span>
+    </button>
+  </Container>
+</header>

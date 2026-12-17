@@ -1,0 +1,23 @@
+{
+  "order": 10,
+  "name": "The Patient’s Guide to Plastic Surgery in Australia",
+  "category": "Books",
+  "price": 39,
+  "badge": "New",
+  "shortDescription": "A clear, plain-English handbook covering consultations, AHPRA standards, preparation, risks and realistic recovery.",
+  "description": "Written to help Australian patients make well-informed surgical decisions. Covers how to verify Specialist Plastic Surgeon credentials, prepare for your first consultation, understand hospital and anaesthetic fees, and plan a smooth recovery.",
+  "details": [
+    "224 pages, matte softcover with clinical checklists and recovery planners",
+    "Covers GP referrals, Medicare item criteria and informed consent in Australia",
+    "Includes pre-operative preparation timelines and questions to ask your surgeon",
+    "Available in Paperback, Hardcover and instant PDF eBook editions"
+  ],
+  "variants": [
+    "Paperback",
+    "Hardcover",
+    "eBook (PDF)"
+  ],
+  "variantLabel": "Format",
+  "visual": "book",
+  "sku": "MK-BOOK-01"
+}

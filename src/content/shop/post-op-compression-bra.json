@@ -1,0 +1,25 @@
+{
+  "order": 3,
+  "name": "Post-Op Surgical Compression Bra",
+  "category": "Post-Op Garments",
+  "price": 125,
+  "badge": "Bestseller",
+  "shortDescription": "Front-closure medical compression bra engineered for breast augmentation, lift and reduction recovery.",
+  "description": "Designed with soft, breathable microfibre and wide supportive straps to stabilise healing tissue and help manage post-operative swelling without irritating under-bust incisions.",
+  "details": [
+    "3-row front hook-and-eye closure for easy dressing after surgery",
+    "Seamless inner cups with adjustable wide padded shoulder straps",
+    "Latex-free, antimicrobial four-way stretch medical fabric",
+    "Machine washable (gentle cold cycle in laundry bag)"
+  ],
+  "variants": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "variantLabel": "Size",
+  "visual": "bra",
+  "sku": "MK-GARM-01"
+}

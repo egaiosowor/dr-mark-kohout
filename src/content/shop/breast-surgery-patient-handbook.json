@@ -1,0 +1,21 @@
+{
+  "order": 11,
+  "name": "Breast Surgery: Options, Preparation & Recovery",
+  "category": "Books",
+  "price": 34,
+  "shortDescription": "An evidence-based guide to breast augmentation, lift, reduction and revision surgery from consultation to scar maturation.",
+  "description": "Designed for patients researching breast surgery in Sydney and across Australia. Explains incision patterns, implant choices, garment wear, swelling timelines, returning to exercise and long-term scar care.",
+  "details": [
+    "180 pages with week-by-week post-operative recovery timelines",
+    "Dedicated chapters on breast lift, reduction, implants and explant surgery",
+    "Practical bra-fitting, sleeping position and return-to-exercise guidance",
+    "Available in Paperback and PDF eBook formats"
+  ],
+  "variants": [
+    "Paperback",
+    "eBook (PDF)"
+  ],
+  "variantLabel": "Format",
+  "visual": "book-teal",
+  "sku": "MK-BOOK-02"
+}

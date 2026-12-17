@@ -1,0 +1,21 @@
+{
+  "order": 7,
+  "name": "Mineral SPF 50+ Scar & Face Shield",
+  "category": "Clinical Skincare",
+  "price": 62,
+  "badge": "Clinic Favourite",
+  "shortDescription": "Sheer zinc oxide broad-spectrum SPF 50+ to protect healing facial skin and maturing scars from UV darkening.",
+  "description": "UV exposure can permanently darken healing scars. This lightweight, non-irritating 100% mineral sunscreen blends invisibly while shielding delicate post-op skin from UVA and UVB rays.",
+  "details": [
+    "50 ml airless pump — broad-spectrum UVA/UVB SPF 50+",
+    "Non-nano zinc oxide with niacinamide and vitamin E",
+    "Zero white cast, non-greasy satin finish under makeup",
+    "Essential daily protection for facial surgery and exposed scars"
+  ],
+  "variants": [
+    "50ml"
+  ],
+  "variantLabel": "Volume",
+  "visual": "spf",
+  "sku": "MK-SKIN-02"
+}

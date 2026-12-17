@@ -1,0 +1,21 @@
+{
+  "order": 2,
+  "name": "Reusable Silicone Scar Sheets",
+  "category": "Scar Care",
+  "price": 84,
+  "shortDescription": "Ultra-thin self-adhesive medical silicone strips for breast, abdominal and body incisions.",
+  "description": "Soft, flexible medical-grade silicone sheets designed to conform comfortably to contoured surgical areas. Washable and reusable for up to 14 days per strip.",
+  "details": [
+    "6 medical-grade sheets per box (4 cm × 15 cm, trimmable)",
+    "Gentle medical adhesive that lifts cleanly without irritating healing skin",
+    "Washable with mild soap and air-dryable for repeated wear",
+    "Ideal for abdominoplasty, breast lift and body lift incisions"
+  ],
+  "variants": [
+    "Standard (6-Pack)",
+    "Wide Strips (4-Pack)"
+  ],
+  "variantLabel": "Format",
+  "visual": "sheets",
+  "sku": "MK-SCAR-02"
+}

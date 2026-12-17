@@ -1,0 +1,359 @@
+---
+// Slide-over dummy shopping cart drawer persisted in localStorage.
+---
+<div
+  id="shop-cart-root"
+  aria-hidden="true"
+  class="pointer-events-none fixed inset-0 z-[100] opacity-0 transition-opacity duration-300 data-[open]:pointer-events-auto data-[open]:opacity-100"
+>
+  <!-- Backdrop -->
+  <div
+    data-cart-close
+    class="absolute inset-0 bg-navy/45 backdrop-blur-[2px]"
+  />
+
+  <!-- Drawer Panel -->
+  <aside
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="shop-cart-title"
+    class="absolute top-0 right-0 flex h-full w-full max-w-[440px] translate-x-full flex-col bg-white shadow-[-20px_0_60px_rgba(20,40,75,0.18)] transition-transform duration-300 ease-reveal [[data-open]_&]:translate-x-0"
+  >
+    <!-- Header -->
+    <div class="flex items-center justify-between border-b border-champagne/60 px-6 py-5">
+      <div>
+        <h2 id="shop-cart-title" class="m-0 font-display text-[1.8rem] leading-none font-bold text-navy">
+          Your cart
+        </h2>
+        <p class="mt-1 mb-0 font-sub text-[0.75rem] tracking-[0.06em] text-muted uppercase">
+          Demo store — no payment taken
+        </p>
+      </div>
+      <button
+        type="button"
+        data-cart-close
+        aria-label="Close cart"
+        class="grid size-9 cursor-pointer place-items-center rounded-full border border-champagne/80 bg-transparent text-xl leading-none text-navy transition-colors hover:bg-alabaster"
+      >
+        &times;
+      </button>
+    </div>
+
+    <!-- Free shipping progress bar -->
+    <div id="cart-shipping-bar" class="border-b border-champagne/40 bg-alabaster px-6 py-3">
+      <p id="cart-shipping-text" class="m-0 font-sub text-[0.8rem] font-medium text-navy">
+        Complimentary express shipping on orders over $150 AUD
+      </p>
+      <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-champagne/40">
+        <div id="cart-shipping-fill" class="h-full w-0 rounded-full bg-teal transition-all duration-300" />
+      </div>
+    </div>
+
+    <!-- Cart items list -->
+    <div id="cart-body" class="flex-1 overflow-y-auto px-6 py-5">
+      <div id="cart-empty" class="py-16 text-center">
+        <p class="m-0 font-display text-[1.5rem] font-bold text-navy">Your cart is empty</p>
+        <p class="mt-2 mb-6 text-[0.92rem] text-muted">
+          Add post-op garments, scar care or skincare products to preview the checkout flow.
+        </p>
+        <button
+          type="button"
+          data-cart-close
+          class="cursor-pointer rounded-full border border-champagne bg-transparent px-6 py-2.5 font-sub text-[0.86rem] font-semibold text-navy transition-colors hover:bg-navy hover:text-white"
+        >
+          Browse products
+        </button>
+      </div>
+
+      <ul id="cart-items" class="m-0 hidden list-none flex-col gap-4 p-0" />
+
+      <!-- Demo Checkout Confirmation -->
+      <div id="cart-confirmation" class="hidden py-10 text-center">
+        <div class="mx-auto mb-4 grid size-12 place-items-center rounded-full bg-teal/12 text-teal">
+          <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </div>
+        <h3 class="mt-0 mb-2 font-display text-[1.8rem] font-bold text-navy">Demo order placed</h3>
+        <p class="mt-0 mb-2 font-sub text-[0.85rem] font-semibold text-teal" id="cart-order-ref">
+          Reference #MK-DEMO-0000
+        </p>
+        <p class="mt-0 mb-6 text-[0.92rem] text-muted">
+          This is a dummy storefront preview — no payment was processed and no order was submitted.
+        </p>
+        <button
+          type="button"
+          id="cart-continue-btn"
+          class="cursor-pointer rounded-full border border-teal bg-teal px-7 py-3 font-sub text-[0.9rem] font-semibold text-white transition-colors hover:border-navy hover:bg-navy"
+        >
+          Continue browsing
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer / Totals -->
+    <div id="cart-footer" class="hidden border-t border-champagne/60 bg-alabaster/70 px-6 py-5">
+      <div class="mb-2 flex items-center justify-between text-[0.92rem] text-muted">
+        <span>Shipping</span>
+        <span id="cart-shipping-cost">$12 AUD</span>
+      </div>
+      <div class="mb-5 flex items-baseline justify-between">
+        <span class="font-sub text-[0.95rem] font-semibold text-navy">Subtotal</span>
+        <span id="cart-subtotal" class="font-display text-[1.6rem] font-bold text-navy">$0 AUD</span>
+      </div>
+      <button
+        type="button"
+        id="cart-checkout-btn"
+        class="w-full cursor-pointer rounded-full border border-teal bg-teal px-6 py-3.5 font-sub text-[0.92rem] font-semibold tracking-[0.03em] text-white transition-colors duration-200 hover:border-navy hover:bg-navy"
+      >
+        Place Demo Order
+      </button>
+      <p class="mt-3 mb-0 text-center text-[0.76rem] text-muted">
+        Demo checkout only &middot; Clinic pickup also available in Glebe &amp; Orange
+      </p>
+    </div>
+  </aside>
+</div>
+
+<script>
+  interface CartItem {
+    slug: string;
+    name: string;
+    price: number;
+    variant: string;
+    qty: number;
+  }
+
+  interface CartAPI {
+    add: (item: Omit<CartItem, 'qty'>, qty?: number) => void;
+    open: () => void;
+    close: () => void;
+    getCount: () => number;
+  }
+
+  declare global {
+    interface Window {
+      __mkShopCart?: CartAPI;
+    }
+  }
+
+  const STORAGE_KEY = 'mk_demo_cart_v1';
+  const FREE_SHIPPING_THRESHOLD = 150;
+  const SHIPPING_FEE = 12;
+
+  const root = document.getElementById('shop-cart-root');
+  const emptyEl = document.getElementById('cart-empty');
+  const listEl = document.getElementById('cart-items');
+  const footerEl = document.getElementById('cart-footer');
+  const confirmEl = document.getElementById('cart-confirmation');
+  const orderRefEl = document.getElementById('cart-order-ref');
+  const subtotalEl = document.getElementById('cart-subtotal');
+  const shippingCostEl = document.getElementById('cart-shipping-cost');
+  const shippingTextEl = document.getElementById('cart-shipping-text');
+  const shippingFillEl = document.getElementById('cart-shipping-fill');
+  const checkoutBtn = document.getElementById('cart-checkout-btn');
+  const continueBtn = document.getElementById('cart-continue-btn');
+
+  const formatAud = (n: number) =>
+    new Intl.NumberFormat('en-AU', {
+      style: 'currency',
+      currency: 'AUD',
+      maximumFractionDigits: 0,
+    }).format(n);
+
+  const loadCart = (): CartItem[] => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  };
+
+  let items: CartItem[] = loadCart();
+  let showingConfirmation = false;
+
+  const saveCart = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const getCount = () => items.reduce((sum, item) => sum + item.qty, 0);
+
+  const syncBadges = () => {
+    const count = getCount();
+    document.querySelectorAll<HTMLElement>('[data-cart-count]').forEach((el) => {
+      el.textContent = String(count);
+      el.hidden = count === 0;
+    });
+  };
+
+  const render = () => {
+    syncBadges();
+    if (!listEl || !emptyEl || !footerEl || !confirmEl) return;
+
+    if (showingConfirmation) {
+      emptyEl.hidden = true;
+      listEl.classList.add('hidden');
+      listEl.classList.remove('flex');
+      footerEl.classList.add('hidden');
+      confirmEl.classList.remove('hidden');
+      return;
+    }
+
+    confirmEl.classList.add('hidden');
+
+    const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+    const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+    const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+
+    if (shippingFillEl) shippingFillEl.style.width = `${pct}%`;
+    if (shippingTextEl) {
+      shippingTextEl.textContent =
+        subtotal === 0
+          ? `Complimentary express shipping on orders over ${formatAud(FREE_SHIPPING_THRESHOLD)} AUD`
+          : remaining > 0
+            ? `Add ${formatAud(remaining)} more for complimentary express shipping`
+            : 'Complimentary express shipping unlocked';
+    }
+
+    if (items.length === 0) {
+      emptyEl.hidden = false;
+      listEl.classList.add('hidden');
+      listEl.classList.remove('flex');
+      footerEl.classList.add('hidden');
+      return;
+    }
+
+    emptyEl.hidden = true;
+    listEl.classList.remove('hidden');
+    listEl.classList.add('flex');
+    footerEl.classList.remove('hidden');
+
+    listEl.innerHTML = items
+      .map(
+        (item, idx) => `
+          <li class="flex items-start justify-between gap-4 rounded-xl border border-champagne/60 bg-white p-4">
+            <div class="min-w-0 flex-1">
+              <a href="/shop/${item.slug}" class="block font-display text-[1.25rem] leading-[1.2] font-bold text-navy no-underline hover:text-teal">
+                ${item.name}
+              </a>
+              ${item.variant ? `<p class="mt-0.5 mb-0 font-sub text-[0.78rem] text-muted">${item.variant}</p>` : ''}
+              <div class="mt-3 flex items-center gap-2">
+                <div class="inline-flex items-center rounded-full border border-champagne/80">
+                  <button type="button" data-cart-dec="${idx}" aria-label="Decrease quantity" class="grid size-7 cursor-pointer place-items-center border-0 bg-transparent text-sm text-navy hover:text-teal">&minus;</button>
+                  <span class="min-w-6 text-center font-sub text-[0.82rem] font-semibold text-navy">${item.qty}</span>
+                  <button type="button" data-cart-inc="${idx}" aria-label="Increase quantity" class="grid size-7 cursor-pointer place-items-center border-0 bg-transparent text-sm text-navy hover:text-teal">+</button>
+                </div>
+                <button type="button" data-cart-remove="${idx}" class="cursor-pointer border-0 bg-transparent px-1 font-sub text-[0.76rem] text-muted underline hover:text-navy">
+                  Remove
+                </button>
+              </div>
+            </div>
+            <span class="shrink-0 font-sub text-[0.95rem] font-semibold text-navy">
+              ${formatAud(item.price * item.qty)}
+            </span>
+          </li>
+        `
+      )
+      .join('');
+
+    if (shippingCostEl) {
+      shippingCostEl.textContent = subtotal >= FREE_SHIPPING_THRESHOLD ? 'Complimentary' : `${formatAud(SHIPPING_FEE)} AUD`;
+    }
+    if (subtotalEl) {
+      subtotalEl.textContent = `${formatAud(subtotal)} AUD`;
+    }
+  };
+
+  const open = () => {
+    if (!root) return;
+    showingConfirmation = false;
+    render();
+    root.setAttribute('data-open', '');
+    root.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const close = () => {
+    if (!root) return;
+    root.removeAttribute('data-open');
+    root.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  const add = (item: Omit<CartItem, 'qty'>, qty = 1) => {
+    showingConfirmation = false;
+    const existing = items.find((x) => x.slug === item.slug && x.variant === item.variant);
+    if (existing) {
+      existing.qty += qty;
+    } else {
+      items.push({ ...item, qty });
+    }
+    saveCart();
+    render();
+    open();
+  };
+
+  listEl?.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const dec = target.closest<HTMLElement>('[data-cart-dec]');
+    const inc = target.closest<HTMLElement>('[data-cart-inc]');
+    const rem = target.closest<HTMLElement>('[data-cart-remove]');
+
+    if (dec) {
+      const idx = Number(dec.dataset.cartDec);
+      if (items[idx]) {
+        items[idx].qty -= 1;
+        if (items[idx].qty <= 0) items.splice(idx, 1);
+        saveCart();
+        render();
+      }
+    } else if (inc) {
+      const idx = Number(inc.dataset.cartInc);
+      if (items[idx]) {
+        items[idx].qty += 1;
+        saveCart();
+        render();
+      }
+    } else if (rem) {
+      const idx = Number(rem.dataset.cartRemove);
+      items.splice(idx, 1);
+      saveCart();
+      render();
+    }
+  });
+
+  checkoutBtn?.addEventListener('click', () => {
+    const ref = `MK-DEMO-${Math.floor(1000 + Math.random() * 9000)}`;
+    if (orderRefEl) orderRefEl.textContent = `Reference #${ref}`;
+    items = [];
+    saveCart();
+    showingConfirmation = true;
+    render();
+  });
+
+  continueBtn?.addEventListener('click', () => {
+    showingConfirmation = false;
+    close();
+  });
+
+  document.querySelectorAll('[data-cart-close]').forEach((el) => {
+    el.addEventListener('click', close);
+  });
+
+  document.querySelectorAll('[data-cart-open]').forEach((el) => {
+    el.addEventListener('click', open);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && root?.hasAttribute('data-open')) close();
+  });
+
+  window.__mkShopCart = { add, open, close, getCount };
+  render();
+</script>

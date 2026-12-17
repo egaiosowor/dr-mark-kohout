@@ -1,0 +1,179 @@
+---
+import type { ShopProduct } from '../data/shop';
+
+interface Props {
+  visual: ShopProduct['visual'];
+  image?: string;
+  name: string;
+  size?: 'card' | 'detail';
+}
+
+const { visual, image, name, size = 'card' } = Astro.props;
+const isDetail = size === 'detail';
+---
+{image ? (
+  <div
+    class:list={[
+      'relative flex w-full items-center justify-center overflow-hidden bg-surface',
+      isDetail ? 'aspect-[4/4] rounded-brand border border-champagne/60' : 'aspect-[4/3]',
+    ]}
+  >
+    <img src={image} alt={name} class="h-full w-full object-cover" loading={isDetail ? 'eager' : 'lazy'} />
+  </div>
+) : (
+<div
+  role="img"
+  aria-label={name}
+  class:list={[
+    'relative flex w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_30%_20%,#ffffff_0%,#f5f6f8_55%,#ece7df_100%)]',
+    isDetail ? 'aspect-[4/4] rounded-brand border border-champagne/60' : 'aspect-[4/3]',
+  ]}
+>
+  <!-- Subtle architectural backdrop ring -->
+  <div
+    aria-hidden="true"
+    class:list={[
+      'pointer-events-none absolute rounded-full border border-champagne/45',
+      isDetail ? 'size-72' : 'size-44',
+    ]}
+  />
+  <div
+    aria-hidden="true"
+    class:list={[
+      'pointer-events-none absolute rounded-full bg-teal/[0.04]',
+      isDetail ? 'size-52' : 'size-32',
+    ]}
+  />
+
+  {/* Minimalist clinical product illustrations */}
+  {visual === 'serum' && (
+    <svg viewBox="0 0 160 180" class={isDetail ? 'relative z-10 h-64 w-auto drop-shadow-[0_14px_24px_rgba(20,40,75,0.12)]' : 'relative z-10 h-36 w-auto drop-shadow-[0_10px_18px_rgba(20,40,75,0.12)]'} fill="none" aria-hidden="true">
+      <rect x="66" y="20" width="28" height="16" rx="4" fill="#14284b" />
+      <rect x="60" y="36" width="40" height="10" rx="2" fill="#c9b9a6" />
+      <rect x="46" y="46" width="68" height="114" rx="14" fill="#ffffff" stroke="#c9b9a6" stroke-width="1.5" />
+      <rect x="54" y="72" width="52" height="58" rx="6" fill="#f5f6f8" />
+      <rect x="63" y="88" width="34" height="2.5" rx="1.25" fill="#14284b" />
+      <rect x="68" y="96" width="24" height="2" rx="1" fill="#2e6f7e" />
+      <rect x="65" y="114" width="30" height="1.5" rx="0.75" fill="#c9b9a6" />
+    </svg>
+  )}
+
+  {visual === 'sheets' && (
+    <svg viewBox="0 0 180 160" class={isDetail ? 'relative z-10 h-60 w-auto drop-shadow-[0_14px_24px_rgba(20,40,75,0.12)]' : 'relative z-10 h-32 w-auto drop-shadow-[0_10px_18px_rgba(20,40,75,0.12)]'} fill="none" aria-hidden="true">
+      <rect x="28" y="42" width="124" height="84" rx="10" fill="#ffffff" stroke="#c9b9a6" stroke-width="1.5" />
+      <rect x="38" y="54" width="104" height="16" rx="6" fill="#f5f6f8" stroke="#c9b9a6" stroke-dasharray="3 3" />
+      <rect x="38" y="76" width="104" height="16" rx="6" fill="#2e6f7e" fill-opacity="0.1" stroke="#2e6f7e" stroke-opacity="0.4" />
+      <rect x="38" y="98" width="104" height="16" rx="6" fill="#f5f6f8" stroke="#c9b9a6" stroke-dasharray="3 3" />
+      <circle cx="136" cy="50" r="14" fill="#14284b" />
+      <path d="M131 50h10M136 45v10" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+    </svg>
+  )}
+
+  {visual === 'bra' && (
+    <svg viewBox="0 0 180 160" class={isDetail ? 'relative z-10 h-60 w-auto drop-shadow-[0_14px_24px_rgba(20,40,75,0.12)]' : 'relative z-10 h-34 w-auto drop-shadow-[0_10px_18px_rgba(20,40,75,0.12)]'} fill="none" aria-hidden="true">
+      <path d="M52 28h16v34c0 8 8 14 22 14s22-6 22-14V28h16l14 48c3 11 2 34-2 48H40c-4-14-5-37-2-48l14-48Z" fill="#ffffff" stroke="#14284b" stroke-width="1.6" stroke-linejoin="round" />
+      <path d="M40 112h100v14H40v-14Z" fill="#14284b" fill-opacity="0.08" stroke="#14284b" stroke-width="1.4" />
+      <line x1="90" y1="76" x2="90" y2="126" stroke="#2e6f7e" stroke-width="1.6" stroke-dasharray="4 4" />
+      <circle cx="90" cy="86" r="2" fill="#2e6f7e" />
+      <circle cx="90" cy="98" r="2" fill="#2e6f7e" />
+      <circle cx="90" cy="110" r="2" fill="#2e6f7e" />
+    </svg>
+  )}
+
+  {visual === 'binder' && (
+    <svg viewBox="0 0 180 160" class={isDetail ? 'relative z-10 h-60 w-auto drop-shadow-[0_14px_24px_rgba(20,40,75,0.12)]' : 'relative z-10 h-34 w-auto drop-shadow-[0_10px_18px_rgba(20,40,75,0.12)]'} fill="none" aria-hidden="true">
+      <rect x="26" y="42" width="128" height="76" rx="10" fill="#ffffff" stroke="#14284b" stroke-width="1.6" />
+      <line x1="26" y1="67" x2="154" y2="67" stroke="#c9b9a6" stroke-width="1.2" />
+      <line x1="26" y1="93" x2="154" y2="93" stroke="#c9b9a6" stroke-width="1.2" />
+      <rect x="114" y="42" width="40" height="76" rx="8" fill="#14284b" fill-opacity="0.08" stroke="#14284b" stroke-width="1.4" />
+      <line x1="126" y1="54" x2="142" y2="54" stroke="#2e6f7e" stroke-width="2" stroke-linecap="round" />
+      <line x1="126" y1="80" x2="142" y2="80" stroke="#2e6f7e" stroke-width="2" stroke-linecap="round" />
+      <line x1="126" y1="106" x2="142" y2="106" stroke="#2e6f7e" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  )}
+
+  {visual === 'bodysuit' && (
+    <svg viewBox="0 0 160 180" class={isDetail ? 'relative z-10 h-64 w-auto drop-shadow-[0_14px_24px_rgba(20,40,75,0.12)]' : 'relative z-10 h-36 w-auto drop-shadow-[0_10px_18px_rgba(20,40,75,0.12)]'} fill="none" aria-hidden="true">
+      <path d="M52 24h14v22c0 8 6 14 14 14s14-6 14-14V24h14l10 38c3 16 2 34-4 48l6 46H88l-8-26-8 26H40l6-46c-6-14-7-32-4-48l10-38Z" fill="#ffffff" stroke="#14284b" stroke-width="1.6" stroke-linejoin="round" />
+      <path d="M46 92h68" stroke="#c9b9a6" stroke-width="1.4" stroke-dasharray="3 3" />
+      <path d="M52 60v44M108 60v44" stroke="#2e6f7e" stroke-width="1.6" stroke-linecap="round" />
+    </svg>
+  )}
+
+  {visual === 'cleanser' && (
+    <svg viewBox="0 0 160 180" class={isDetail ? 'relative z-10 h-64 w-auto drop-shadow-[0_14px_24px_rgba(20,40,75,0.12)]' : 'relative z-10 h-36 w-auto drop-shadow-[0_10px_18px_rgba(20,40,75,0.12)]'} fill="none" aria-hidden="true">
+      <path d="M74 22h28c2 0 4 2 4 4v4H74v-8Z" fill="#14284b" />
+      <rect x="74" y="30" width="12" height="12" fill="#14284b" />
+      <rect x="64" y="42" width="32" height="10" rx="2" fill="#c9b9a6" />
+      <rect x="44" y="52" width="72" height="108" rx="16" fill="#ffffff" stroke="#c9b9a6" stroke-width="1.5" />
+      <rect x="54" y="76" width="52" height="62" rx="6" fill="#f5f6f8" />
+      <circle cx="80" cy="96" r="9" stroke="#2e6f7e" stroke-width="1.6" />
+      <rect x="64" y="114" width="32" height="2.5" rx="1.25" fill="#14284b" />
+      <rect x="69" y="122" width="22" height="2" rx="1" fill="#c9b9a6" />
+    </svg>
+  )}
+
+  {visual === 'spf' && (
+    <svg viewBox="0 0 160 180" class={isDetail ? 'relative z-10 h-64 w-auto drop-shadow-[0_14px_24px_rgba(20,40,75,0.12)]' : 'relative z-10 h-36 w-auto drop-shadow-[0_10px_18px_rgba(20,40,75,0.12)]'} fill="none" aria-hidden="true">
+      <rect x="64" y="24" width="32" height="22" rx="4" fill="#2e6f7e" />
+      <rect x="48" y="46" width="64" height="112" rx="14" fill="#ffffff" stroke="#c9b9a6" stroke-width="1.5" />
+      <circle cx="80" cy="86" r="14" fill="#c9b9a6" fill-opacity="0.3" stroke="#c9b9a6" stroke-width="1.5" />
+      <text x="80" y="90" text-anchor="middle" fill="#14284b" font-size="10" font-weight="700" font-family="system-ui, sans-serif">50+</text>
+      <rect x="62" y="112" width="36" height="2.5" rx="1.25" fill="#14284b" />
+      <rect x="68" y="120" width="24" height="2" rx="1" fill="#2e6f7e" />
+    </svg>
+  )}
+
+  {visual === 'balm' && (
+    <svg viewBox="0 0 160 160" class={isDetail ? 'relative z-10 h-56 w-auto drop-shadow-[0_14px_24px_rgba(20,40,75,0.12)]' : 'relative z-10 h-32 w-auto drop-shadow-[0_10px_18px_rgba(20,40,75,0.12)]'} fill="none" aria-hidden="true">
+      <rect x="38" y="42" width="84" height="22" rx="6" fill="#14284b" />
+      <rect x="34" y="64" width="92" height="62" rx="14" fill="#ffffff" stroke="#c9b9a6" stroke-width="1.5" />
+      <rect x="46" y="78" width="68" height="34" rx="6" fill="#f5f6f8" />
+      <rect x="60" y="90" width="40" height="2.5" rx="1.25" fill="#14284b" />
+      <rect x="66" y="98" width="28" height="2" rx="1" fill="#2e6f7e" />
+    </svg>
+  )}
+
+  {visual === 'kit' && (
+    <svg viewBox="0 0 200 160" class={isDetail ? 'relative z-10 h-60 w-auto drop-shadow-[0_14px_24px_rgba(20,40,75,0.12)]' : 'relative z-10 h-34 w-auto drop-shadow-[0_10px_18px_rgba(20,40,75,0.12)]'} fill="none" aria-hidden="true">
+      <rect x="24" y="48" width="152" height="82" rx="14" fill="#14284b" />
+      <rect x="34" y="58" width="132" height="62" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="#c9b9a6" stroke-opacity="0.5" />
+      <rect x="44" y="30" width="28" height="54" rx="6" fill="#ffffff" stroke="#c9b9a6" stroke-width="1.4" />
+      <rect x="82" y="24" width="32" height="60" rx="6" fill="#f5f6f8" stroke="#c9b9a6" stroke-width="1.4" />
+      <rect x="124" y="34" width="30" height="50" rx="6" fill="#2e6f7e" />
+      <line x1="24" y1="84" x2="176" y2="84" stroke="#c9b9a6" stroke-width="1.6" />
+      <rect x="86" y="78" width="28" height="12" rx="6" fill="#c9b9a6" />
+    </svg>
+  )}
+
+  {visual === 'book' && (
+    <svg viewBox="0 0 160 180" class={isDetail ? 'relative z-10 h-64 w-auto drop-shadow-[0_14px_24px_rgba(20,40,75,0.14)]' : 'relative z-10 h-36 w-auto drop-shadow-[0_10px_18px_rgba(20,40,75,0.14)]'} fill="none" aria-hidden="true">
+      <rect x="34" y="22" width="96" height="136" rx="8" fill="#14284b" />
+      <rect x="34" y="22" width="14" height="136" rx="4" fill="#0d1c36" />
+      <line x1="48" y1="22" x2="48" y2="158" stroke="#c9b9a6" stroke-opacity="0.5" stroke-width="1.2" />
+      <rect x="58" y="42" width="60" height="44" rx="4" fill="#ffffff" fill-opacity="0.08" stroke="#c9b9a6" stroke-opacity="0.6" stroke-width="1.2" />
+      <rect x="66" y="54" width="44" height="3" rx="1.5" fill="#ffffff" />
+      <rect x="66" y="63" width="34" height="2.5" rx="1.25" fill="#c9b9a6" />
+      <rect x="66" y="71" width="24" height="2" rx="1" fill="#c9b9a6" fill-opacity="0.7" />
+      <rect x="66" y="128" width="44" height="2" rx="1" fill="#c9b9a6" />
+      <rect x="74" y="136" width="28" height="1.5" rx="0.75" fill="#ffffff" fill-opacity="0.6" />
+      <path d="M130 30h4v120h-4" fill="#f5f6f8" stroke="#c9b9a6" stroke-width="1" />
+    </svg>
+  )}
+
+  {visual === 'book-teal' && (
+    <svg viewBox="0 0 160 180" class={isDetail ? 'relative z-10 h-64 w-auto drop-shadow-[0_14px_24px_rgba(20,40,75,0.14)]' : 'relative z-10 h-36 w-auto drop-shadow-[0_10px_18px_rgba(20,40,75,0.14)]'} fill="none" aria-hidden="true">
+      <rect x="34" y="22" width="96" height="136" rx="8" fill="#2e6f7e" />
+      <rect x="34" y="22" width="14" height="136" rx="4" fill="#1e5360" />
+      <line x1="48" y1="22" x2="48" y2="158" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.2" />
+      <rect x="58" y="42" width="60" height="44" rx="4" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.2" />
+      <rect x="66" y="54" width="44" height="3" rx="1.5" fill="#ffffff" />
+      <rect x="66" y="63" width="36" height="2.5" rx="1.25" fill="#f5f6f8" />
+      <rect x="66" y="71" width="24" height="2" rx="1" fill="#c9b9a6" />
+      <rect x="66" y="128" width="44" height="2" rx="1" fill="#ffffff" fill-opacity="0.85" />
+      <rect x="74" y="136" width="28" height="1.5" rx="0.75" fill="#c9b9a6" />
+      <path d="M130 30h4v120h-4" fill="#f5f6f8" stroke="#c9b9a6" stroke-width="1" />
+    </svg>
+  )}
+</div>
+)}

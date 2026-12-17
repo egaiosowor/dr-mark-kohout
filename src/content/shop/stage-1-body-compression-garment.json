@@ -1,0 +1,24 @@
+{
+  "order": 5,
+  "name": "Stage-1 Full Body Compression Garment",
+  "category": "Post-Op Garments",
+  "price": 210,
+  "shortDescription": "Medical-grade mid-thigh compression garment with dual side zippers for body contouring recovery.",
+  "description": "Engineered for circumferential body lift, abdominoplasty and multi-area liposuction recovery. Delivers consistent clinical compression with flat external seams to prevent skin creasing.",
+  "details": [
+    "Dual side zippers with soft internal hook-and-eye placket",
+    "Open gusset design for convenient everyday wear",
+    "External flatlock seams keep skin smooth and mark-free",
+    "Breathable, moisture-wicking medical compression knit"
+  ],
+  "variants": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL"
+  ],
+  "variantLabel": "Size",
+  "visual": "bodysuit",
+  "sku": "MK-GARM-03"
+}

@@ -1,0 +1,205 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/ui/Section.astro';
+import ShopProductVisual from '../../components/ShopProductVisual.astro';
+import { formatAud, shopCategories, type ShopProduct } from '../../data/shop';
+
+const shopProducts: ShopProduct[] = (await getCollection('shop'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => ({ slug: entry.id, ...entry.data }));
+---
+
+<Base
+  shop
+  title="Shop"
+  description="Surgeon-selected post-operative compression garments, medical silicone scar care and clinical skincare (demo store)."
+>
+  <Section>
+    <!-- Header row -->
+    <div class="mb-8">
+      <h1 class="m-0 text-[clamp(2.2rem,4vw,3.1rem)]">Shop</h1>
+    </div>
+
+    <!-- Category filter pills -->
+    <div
+      role="tablist"
+      aria-label="Filter products by category"
+      class="mb-10 flex flex-wrap items-center gap-2.5"
+    >
+      <button
+        type="button"
+        data-shop-filter="all"
+        aria-pressed="true"
+        class="cursor-pointer rounded-full border border-navy bg-navy px-4 py-2 font-sub text-[0.82rem] font-semibold text-white transition-colors duration-150"
+      >
+        All ({shopProducts.length})
+      </button>
+      {shopCategories.map((cat) => {
+        const count = shopProducts.filter((p) => p.category === cat).length;
+        return (
+          <button
+            type="button"
+            data-shop-filter={cat}
+            aria-pressed="false"
+            class="cursor-pointer rounded-full border border-champagne bg-white px-4 py-2 font-sub text-[0.82rem] font-semibold text-navy transition-colors duration-150 hover:border-teal hover:text-teal"
+          >
+            {cat} ({count})
+          </button>
+        );
+      })}
+    </div>
+
+    <!-- Product grid -->
+    <div
+      id="shop-grid"
+      class="grid grid-cols-3 gap-6 max-[960px]:grid-cols-2 max-[640px]:grid-cols-1"
+    >
+      {shopProducts.map((product) => (
+        <article
+          data-shop-card
+          data-category={product.category}
+          data-search={`${product.name} ${product.category} ${product.shortDescription}`.toLowerCase()}
+          class="flex flex-col overflow-hidden rounded-brand border border-champagne/75 bg-white"
+        >
+          <a
+            href={`/shop/${product.slug}`}
+            class="relative block overflow-hidden no-underline"
+          >
+            <ShopProductVisual visual={product.visual} image={product.image} name={product.name} />
+            {product.badge && (
+              <span class="absolute top-3.5 left-3.5 rounded-full bg-navy/90 px-3 py-1 font-sub text-[0.7rem] font-semibold tracking-[0.06em] text-white uppercase backdrop-blur-xs">
+                {product.badge}
+              </span>
+            )}
+          </a>
+
+          <div class="flex flex-1 flex-col p-6">
+            <span class="font-sub text-[0.72rem] font-semibold tracking-[0.12em] text-teal uppercase">
+              {product.category}
+            </span>
+            <h2 class="mt-1.5 mb-2 font-display text-[1.45rem] leading-[1.2] font-bold text-navy">
+              <a href={`/shop/${product.slug}`} class="no-underline">
+                {product.name}
+              </a>
+            </h2>
+            <p class="mt-0 mb-5 flex-1 text-[0.9rem] leading-[1.6] text-muted">
+              {product.shortDescription}
+            </p>
+
+            <div class="mt-auto flex items-center justify-between gap-3 border-t border-champagne/45 pt-4">
+              <div class="flex items-baseline gap-2">
+                <span class="font-display text-[1.45rem] leading-none font-bold text-navy">
+                  {formatAud(product.price)}
+                </span>
+                {product.compareAtPrice && (
+                  <span class="text-[0.82rem] text-muted line-through">
+                    {formatAud(product.compareAtPrice)}
+                  </span>
+                )}
+              </div>
+
+              <button
+                type="button"
+                data-add-to-cart
+                data-slug={product.slug}
+                data-name={product.name}
+                data-price={String(product.price)}
+                data-variant={product.variants?.[0] ?? ""}
+                class="cursor-pointer rounded-full border border-teal bg-teal px-4 py-2 font-sub text-[0.8rem] font-semibold text-white transition-colors duration-200 hover:border-navy hover:bg-navy"
+              >
+                Add to cart
+              </button>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p id="shop-empty" hidden class="m-0 py-10 text-muted">
+      No products found matching your search.
+    </p>
+  </Section>
+</Base>
+
+<script>
+  const filterBtns = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-shop-filter]"),
+  );
+  const cards = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-shop-card]"),
+  );
+  const searchForm = document.getElementById(
+    "shop-nav-search-form",
+  ) as HTMLFormElement | null;
+  const searchInput = document.getElementById(
+    "shop-nav-search",
+  ) as HTMLInputElement | null;
+  const emptyEl = document.getElementById("shop-empty");
+
+  let activeCategory = "all";
+
+  const setActiveClasses = (btn: HTMLButtonElement, active: boolean) => {
+    btn.setAttribute("aria-pressed", String(active));
+    btn.classList.toggle("border-navy", active);
+    btn.classList.toggle("bg-navy", active);
+    btn.classList.toggle("text-white", active);
+    btn.classList.toggle("border-champagne", !active);
+    btn.classList.toggle("bg-white", !active);
+    btn.classList.toggle("text-navy", !active);
+  };
+
+  const applyFilters = () => {
+    const terms = (searchInput?.value ?? "")
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
+    let visible = 0;
+
+    for (const card of cards) {
+      const catMatch =
+        activeCategory === "all" || card.dataset.category === activeCategory;
+      const text = card.dataset.search ?? "";
+      const searchMatch = terms.every((t) => text.includes(t));
+      const match = catMatch && searchMatch;
+      card.hidden = !match;
+      if (match) visible++;
+    }
+
+    if (emptyEl) emptyEl.hidden = visible > 0;
+  };
+
+  for (const btn of filterBtns) {
+    btn.addEventListener("click", () => {
+      activeCategory = btn.dataset.shopFilter ?? "all";
+      for (const b of filterBtns) setActiveClasses(b, b === btn);
+      applyFilters();
+    });
+  }
+
+  if (searchInput) {
+    const initial = new URLSearchParams(window.location.search).get("q");
+    if (initial) {
+      searchInput.value = initial;
+      applyFilters();
+    }
+    searchInput.addEventListener("input", applyFilters);
+    searchForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      applyFilters();
+    });
+  }
+
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-add-to-cart]")
+    .forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const slug = btn.dataset.slug ?? "";
+        const name = btn.dataset.name ?? "";
+        const price = Number(btn.dataset.price ?? 0);
+        const variant = btn.dataset.variant ?? "";
+        window.__mkShopCart?.add({ slug, name, price, variant }, 1);
+      });
+    });
+</script>
