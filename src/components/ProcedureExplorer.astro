@@ -1,0 +1,71 @@
+---
+import { getCollection } from 'astro:content';
+import Section from './ui/Section.astro';
+import Eyebrow from './ui/Eyebrow.astro';
+import Button from './ui/Button.astro';
+
+interface Props { showAllLink?: boolean; procedureHref?: string }
+const { showAllLink = true, procedureHref } = Astro.props;
+
+const categories = ['face', 'breast', 'body', 'genital'] as const;
+const allProcedures = await getCollection('procedures');
+const proceduresByCategory = (c: (typeof categories)[number]) =>
+  allProcedures
+    .filter((p) => p.data.category === c)
+    .sort((a, b) => a.data.order - b.data.order);
+
+// Static class strings so Tailwind can detect them: each panel shows when its radio is checked.
+const panelVisible = {
+  face: 'group-has-[#t-face:checked]/tabs:block',
+  breast: 'group-has-[#t-breast:checked]/tabs:block',
+  body: 'group-has-[#t-body:checked]/tabs:block',
+  genital: 'group-has-[#t-genital:checked]/tabs:block',
+} as const;
+---
+<Section>
+  <div data-reveal="up"><Eyebrow>Procedures</Eyebrow></div>
+  <h2 data-reveal="up" class="[--d:.08s]">Explore procedures by area</h2>
+  <div class="group/tabs my-8">
+    <div data-reveal="up" class="flex flex-wrap items-center gap-2.5 [--d:.14s]">
+      {categories.map((c, i) => (
+        <label class="cursor-pointer rounded-full border border-champagne bg-white px-4 py-2 font-sub text-[0.82rem] font-semibold text-navy capitalize transition-colors duration-150 hover:border-teal hover:text-teal has-checked:border-navy has-checked:bg-navy has-checked:text-white has-checked:hover:border-navy has-checked:hover:text-white has-focus-visible:outline-3 has-focus-visible:outline-teal">
+          <input type="radio" name="cat" id={`t-${c}`} checked={i === 0} class="sr-only" />
+          {c} ({proceduresByCategory(c).length})
+        </label>
+      ))}
+    </div>
+    <div data-reveal="fade" class="[--d:.2s]">
+      {categories.map((c) => (
+        <ul class:list={['animate-subtle-in mt-6 hidden w-full list-none p-0', panelVisible[c]]}>
+          {proceduresByCategory(c).map((p) => (
+            <li>
+              <a href={procedureHref ?? `/procedures/${p.id}`} class="group flex items-center justify-between gap-6 border-b border-champagne py-[18px] no-underline transition-colors duration-200 hover:border-teal/50">
+                <div class="flex flex-col gap-1">
+                  <strong class="font-display text-[1.5rem] leading-tight text-navy transition-colors duration-200 group-hover:text-teal">{p.data.title}</strong>
+                  <span class="max-w-[540px] text-[.95rem] text-muted">{p.data.summary}</span>
+                </div>
+                <span class="grid size-12 shrink-0 place-items-center rounded-full border border-[#e6e9ef] bg-alabaster text-navy shadow-[0_2px_10px_rgba(20,40,75,0.05)] transition-all duration-200 group-hover:border-navy group-hover:bg-navy group-hover:text-white">
+                  <svg viewBox="0 0 24 24" class="size-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+  {showAllLink && <p data-reveal="up" class="[--d:.15s]"><Button href="/procedures" variant="ghost">All procedures</Button></p>}
+</Section>
+<script>
+  const selectFromHash = () => {
+    const hash = window.location.hash.replace('#', '');
+    if (!hash) return;
+    const input = document.getElementById(`t-${hash}`);
+    if (input instanceof HTMLInputElement) input.checked = true;
+  };
+  selectFromHash();
+  window.addEventListener('hashchange', selectFromHash);
+</script>

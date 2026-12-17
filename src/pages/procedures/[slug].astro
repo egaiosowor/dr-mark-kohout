@@ -1,0 +1,27 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Section from '../../components/ui/Section.astro';
+import Prose from '../../components/ui/Prose.astro';
+import Button from '../../components/ui/Button.astro';
+
+export async function getStaticPaths() {
+  const procedures = await getCollection('procedures');
+  return procedures.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props as { p: CollectionEntry<'procedures'> };
+const { Content } = await render(p);
+---
+<Base title={p.data.title} description={p.data.summary}>
+  <PageHead eyebrow={p.data.category} title={p.data.title} lead={p.data.summary} />
+  <Section>
+    <div data-reveal="fade" class="[--d:.1s]">
+      <Prose>
+        <Content />
+      </Prose>
+    </div>
+    <p data-reveal="up" class="flex flex-wrap gap-3 [--d:.12s]"><Button href="/contact">Book a Consultation</Button> <Button href="#" variant="ghost">Photo assessment</Button></p>
+    <p data-reveal="fade" class="text-[.78rem] text-[#5b6570] [--d:.18s]">All surgery carries risks. Individual results vary. Seek a second opinion if unsure.</p>
+  </Section>
+</Base>
