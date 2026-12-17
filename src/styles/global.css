@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-navy: #14284b;
+  --color-alabaster: #f5f6f8;
+  --color-teal: #2e6f7e;
+  --color-champagne: #c9b9a6;
+  --color-charcoal: #1e242b;
+  --color-muted: #4a5560;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sub: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-body: "Inter Variable", system-ui, sans-serif;
+
+  --radius-brand: 14px;
+  --container-wrap: 80rem;
+  --breakpoint-nav: 60rem; /* 960px: header collapses to burger menu */
+
+  --ease-reveal: cubic-bezier(.2, .7, .2, 1);
+  --animate-spin-slow: spin 24s linear infinite;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-body text-[1.0625rem] leading-[1.65] text-charcoal; }
+  h1, h2, h3 { @apply mb-[.5em] font-display leading-[1.1] font-bold text-navy; }
+  h1 { font-size: clamp(2.8rem, 6vw, 4.8rem); }
+  h2 { font-size: clamp(2.1rem, 4vw, 3.3rem); }
+  h3 { @apply text-[1.6rem]; }
+  p { margin-block: 1em; }
+  a { color: inherit; }
+  :focus-visible { @apply outline-3 outline-offset-2 outline-teal; }
+
+  /* Scroll reveal: elements opt in with data-reveal="up|left|right|fade"; Base.astro adds `.in` on intersect.
+     Stagger with the arbitrary property utility, e.g. class="[--d:.2s]". */
+  .js [data-reveal] {
+    opacity: 0;
+    transition: opacity .85s var(--ease-reveal), transform .85s var(--ease-reveal);
+    transition-delay: var(--d, 0s);
+  }
+  .js [data-reveal='up'] { transform: translateY(24px); }
+  .js [data-reveal='left'] { transform: translateX(-36px); }
+  .js [data-reveal='right'] { transform: translateX(36px); }
+  .js [data-reveal='fade'] { transform: none; }
+  .js [data-reveal].in { opacity: 1; transform: none; }
+
+  @keyframes subtle-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .animate-subtle-in {
+    animation: subtle-in .4s var(--ease-reveal) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+    .animate-subtle-in { animation: none; }
+  }
+}

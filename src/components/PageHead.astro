@@ -1,0 +1,38 @@
+---
+import Container from './ui/Container.astro';
+import Eyebrow from './ui/Eyebrow.astro';
+interface Props { eyebrow: string; title: string; lead?: string; image?: string; position?: string; centered?: boolean; eyebrowPill?: boolean }
+const { eyebrow, title, lead, image, position = 'center', centered = false, eyebrowPill = false } = Astro.props;
+---
+<section
+  class:list={[
+    image
+      ? 'relative overflow-hidden bg-navy bg-(image:--bg) bg-cover bg-no-repeat bg-(position:--bg-pos) pt-[152px] pb-20 text-white max-[800px]:pt-[124px] max-[800px]:pb-[60px] min-[901px]:[@media(hover:hover)]:bg-fixed'
+      : 'border-b border-champagne bg-alabaster pt-[72px] pb-14',
+  ]}
+  style={image ? `--bg:url(${image});--bg-pos:${position}` : undefined}
+>
+  {image && (
+    <div aria-hidden="true" class="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,40,75,.75)_0%,transparent_140px),linear-gradient(90deg,rgba(20,40,75,.88)_0%,rgba(20,40,75,.72)_55%,rgba(20,40,75,.48)_100%),linear-gradient(0deg,rgba(20,40,75,.45),transparent_50%)]"></div>
+  )}
+  <Container class:list={['relative z-10', { 'text-center': centered }]}>
+    <div data-reveal="up">
+      {eyebrowPill ? (
+        <span
+          class:list={[
+            'mb-5 inline-block rounded-full border px-4 py-1.5 font-sub text-[.75rem] font-semibold tracking-[.14em] uppercase',
+            image
+              ? 'border-white/30 bg-white/10 text-white backdrop-blur-xs'
+              : 'border-champagne bg-white text-teal',
+          ]}
+        >
+          {eyebrow}
+        </span>
+      ) : (
+        <Eyebrow tone={image ? 'champagne' : 'teal'}>{eyebrow}</Eyebrow>
+      )}
+    </div>
+    <h1 data-reveal="up" class:list={['max-w-[24ch] text-[clamp(2.4rem,5vw,3.8rem)] [--d:.1s]', { 'text-white': image, 'mx-auto': centered }]}>{title}</h1>
+    {lead && <p data-reveal="up" class:list={['m-0 max-w-[640px] [--d:.2s]', { 'text-[#e8ecf2]': image, 'mx-auto': centered }]}>{lead}</p>}
+  </Container>
+</section>

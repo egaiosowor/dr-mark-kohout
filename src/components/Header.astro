@@ -1,0 +1,107 @@
+---
+import Container from './ui/Container.astro';
+import Button from './ui/Button.astro';
+import { site } from '../data/site';
+interface Props { overlay?: boolean }
+const { overlay = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => {
+  const h = href.replace(/\/$/, '') || '/';
+  return h === '/' ? path === '/' : path === h || path.startsWith(h + '/');
+};
+const navLinkClass =
+  "relative py-1 font-sub text-[.9rem] font-medium tracking-[.04em] text-white no-underline after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-teal after:transition-transform after:duration-300 after:ease-reveal after:content-[''] hover:after:scale-x-100 aria-[current=page]:after:scale-x-100";
+---
+<header class:list={[
+  'top-0 z-50',
+  overlay ? 'absolute inset-x-0 bg-transparent' : 'sticky border-b border-champagne/30 bg-navy',
+]}>
+  <Container class="flex h-[84px] items-center justify-between">
+    <a href="/" aria-label="Dr Mark Kohout home"><img src="/logo.png" alt="Dr Mark Kohout" height="56" class="h-14 w-auto max-[560px]:h-12" /></a>
+    <input type="checkbox" id="menu" class="peer" hidden />
+    <label for="menu" class="hidden cursor-pointer text-[1.7rem] text-white max-nav:block" aria-label="Menu">☰</label>
+    <nav class="flex items-center gap-7 max-nav:absolute max-nav:inset-x-0 max-nav:top-[84px] max-nav:hidden max-nav:flex-col max-nav:gap-[18px] max-nav:bg-navy max-nav:p-6 max-nav:peer-checked:flex">
+      {site.nav.map((n) => (
+        'children' in n && n.children ? (
+          <div class="group/dd relative max-nav:flex max-nav:w-full max-nav:flex-col max-nav:items-center" data-nav-dropdown>
+            <button
+              type="button"
+              data-dd-trigger
+              aria-expanded="false"
+              aria-current={isActive(n.href) ? 'page' : undefined}
+              class={`${navLinkClass} inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent`}
+            >
+              <span>{n.label}</span>
+              <svg
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                class="size-3.5 transition-transform duration-200 nav:group-hover/dd:rotate-180 nav:group-focus-within/dd:rotate-180 group-data-[open]/dd:rotate-180"
+              >
+                <path d="m6 8 4 4 4-4" />
+              </svg>
+            </button>
+            <div
+              data-dd-menu
+              class="pointer-events-none absolute top-full left-1/2 z-50 w-56 -translate-x-1/2 translate-y-1.5 pt-3 opacity-0 transition-all duration-200 ease-reveal nav:group-hover/dd:pointer-events-auto nav:group-hover/dd:translate-y-0 nav:group-hover/dd:opacity-100 nav:group-focus-within/dd:pointer-events-auto nav:group-focus-within/dd:translate-y-0 nav:group-focus-within/dd:opacity-100 group-data-[open]/dd:pointer-events-auto group-data-[open]/dd:translate-y-0 group-data-[open]/dd:opacity-100 max-nav:pointer-events-auto max-nav:static max-nav:hidden max-nav:w-full max-nav:translate-x-0 max-nav:translate-y-0 max-nav:pt-2 max-nav:opacity-100 max-nav:group-data-[open]/dd:block"
+            >
+              <ul class="m-0 list-none rounded-xl border border-champagne/60 bg-white p-1.5 shadow-[0_16px_40px_rgba(20,40,75,0.14)] max-nav:flex max-nav:flex-col max-nav:items-center max-nav:gap-1 max-nav:rounded-lg max-nav:border-white/10 max-nav:bg-white/5 max-nav:p-2 max-nav:shadow-none">
+                {n.children.map((child) => (
+                  <li class="max-nav:w-full max-nav:text-center">
+                    <a
+                      href={child.href}
+                      aria-current={isActive(child.href) ? 'page' : undefined}
+                      class="block rounded-lg px-3.5 py-2.5 font-sub text-[0.88rem] font-medium text-navy no-underline transition-colors duration-150 hover:bg-alabaster hover:text-teal aria-[current=page]:bg-alabaster aria-[current=page]:font-semibold aria-[current=page]:text-teal max-nav:text-white/85 max-nav:hover:bg-white/10 max-nav:hover:text-white max-nav:aria-[current=page]:bg-white/10 max-nav:aria-[current=page]:text-champagne"
+                    >
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ) : (
+          <a
+            href={n.href}
+            aria-current={isActive(n.href) ? 'page' : undefined}
+            class={navLinkClass}
+          >{n.label}</a>
+        )
+      ))}
+      <Button href="/contact">Book a Consultation</Button>
+    </nav>
+  </Container>
+</header>
+<script>
+  const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-dropdown]'));
+  const closeAll = (except?: HTMLElement) => {
+    for (const dd of dropdowns) {
+      if (dd === except) continue;
+      dd.removeAttribute('data-open');
+      dd.querySelector('[data-dd-trigger]')?.setAttribute('aria-expanded', 'false');
+    }
+  };
+  for (const dd of dropdowns) {
+    const trigger = dd.querySelector<HTMLButtonElement>('[data-dd-trigger]');
+    trigger?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !dd.hasAttribute('data-open');
+      closeAll(dd);
+      if (willOpen) {
+        dd.setAttribute('data-open', '');
+        trigger.setAttribute('aria-expanded', 'true');
+      } else {
+        dd.removeAttribute('data-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+  document.addEventListener('click', () => closeAll());
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAll();
+  });
+</script>

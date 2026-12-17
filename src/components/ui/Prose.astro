@@ -1,0 +1,12 @@
+---
+/* Long-form text block (Tailwind Typography), tuned to brand fonts/colours. Wrap buttons in `not-prose`. */
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<div class:list={[
+  'prose max-w-[780px] text-[1.0625rem] leading-[1.65] text-charcoal',
+  'prose-headings:font-display prose-headings:font-bold prose-headings:text-navy prose-headings:leading-[1.1]',
+  'prose-h2:mt-[1.6em] prose-h2:mb-[.5em] prose-h2:text-[2rem] prose-h3:text-[1.6rem]',
+  'prose-a:text-navy prose-a:decoration-champagne hover:prose-a:text-teal prose-strong:text-inherit prose-li:marker:text-teal',
+  className,
+]}><slot /></div>

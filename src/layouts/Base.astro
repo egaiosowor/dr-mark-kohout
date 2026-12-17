@@ -1,0 +1,79 @@
+---
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/700.css';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import ShopHeader from '../components/ShopHeader.astro';
+import Footer from '../components/Footer.astro';
+import ShopCartDrawer from '../components/ShopCartDrawer.astro';
+interface Props { title: string; description?: string; overlay?: boolean; shop?: boolean }
+const { overlay = false, shop = false, title, description = 'Dr Mark Kohout, specialist plastic, cosmetic and reconstructive surgeon in Glebe (Sydney) and Orange, NSW.' } = Astro.props;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Physician', name: 'Dr Mark Kohout',
+  medicalSpecialty: 'PlasticSurgery', url: 'https://drmarkkohout.com.au',
+  areaServed: ['Sydney NSW', 'Orange NSW'],
+};
+---
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} | Dr Mark Kohout</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  <link rel="icon" href="/logo.png" />
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head>
+<body>
+  <a class="absolute -left-[999px] focus:top-2 focus:left-2 focus:z-[99] focus:bg-white focus:p-2" href="#main">Skip to content</a>
+  {shop ? <ShopHeader /> : <Header overlay={overlay} />}
+  <main id="main" class="overflow-x-clip"><slot /></main>
+  <Footer />
+  {shop && <ShopCartDrawer />}
+  <button
+    type="button"
+    id="back-to-top"
+    aria-label="Back to top"
+    class="pointer-events-none fixed right-6 bottom-6 z-40 grid size-11 translate-y-3 cursor-pointer place-items-center rounded-full border border-white/20 bg-teal text-white opacity-0 shadow-[0_10px_28px_rgba(20,40,75,0.28)] transition-all duration-300 ease-reveal hover:border-champagne hover:bg-navy data-[visible]:pointer-events-auto data-[visible]:translate-y-0 data-[visible]:opacity-100 max-[560px]:right-4 max-[560px]:bottom-4"
+  >
+    <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
+  <script>
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.01, rootMargin: '0px 0px -40px 0px' },
+    );
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+    const btt = document.getElementById('back-to-top');
+    if (btt) {
+      const toggle = () => {
+        if (window.scrollY > 360) btt.setAttribute('data-visible', '');
+        else btt.removeAttribute('data-visible');
+      };
+      window.addEventListener('scroll', toggle, { passive: true });
+      toggle();
+      btt.addEventListener('click', () => {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      });
+    }
+  </script>
+  <script is:inline src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script is:inline>
+    if (window.netlifyIdentity) window.netlifyIdentity.on('init', u => { if (!u) window.netlifyIdentity.on('login', () => { document.location.href = '/admin/'; }); });
+  </script>
+</body>
+</html>

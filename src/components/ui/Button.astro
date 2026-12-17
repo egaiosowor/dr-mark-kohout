@@ -1,0 +1,19 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'ghost';
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, variant = 'primary', type = 'button', class: className, ...rest } = Astro.props;
+const classes = [
+  'inline-block cursor-pointer rounded-full border px-7 py-3.5 font-sub text-[.92rem] font-semibold tracking-[.03em] no-underline transition-colors duration-200',
+  variant === 'primary' && 'border-teal bg-teal text-white hover:border-navy hover:bg-navy',
+  variant === 'ghost' && 'border-champagne bg-transparent text-navy hover:bg-navy hover:text-white',
+  className,
+];
+---
+{href
+  ? <a href={href} class:list={classes} {...rest}><slot /></a>
+  : <button type={type} class:list={classes} {...rest}><slot /></button>}

@@ -1,0 +1,8 @@
+---
+import Container from './Container.astro';
+interface Props { tone?: 'default' | 'alt'; class?: string; inner?: string; id?: string }
+const { tone = 'default', class: className, inner, id } = Astro.props;
+---
+<section id={id} class:list={['py-24 max-[800px]:py-16', { 'bg-alabaster': tone === 'alt' }, className]}>
+  <Container class={inner}><slot /></Container>
+</section>

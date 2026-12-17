@@ -1,0 +1,9 @@
+---
+interface Props { tone?: 'teal' | 'champagne'; class?: string }
+const { tone = 'teal', class: className } = Astro.props;
+---
+<span class:list={[
+  'mb-3.5 block font-sub text-[.78rem] font-semibold uppercase tracking-[.14em]',
+  tone === 'champagne' ? 'text-champagne' : 'text-teal',
+  className,
+]}><slot /></span>
