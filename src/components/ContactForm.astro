@@ -1,0 +1,27 @@
+---
+import Button from './ui/Button.astro';
+import { site } from '../data/site';
+interface Props { photo?: boolean }
+const { photo = false } = Astro.props;
+const label = 'grid gap-1.5 font-sub text-[.82rem] font-semibold text-navy';
+const field = 'rounded-lg border border-champagne bg-white px-3.5 py-3 font-body text-[1.0625rem] font-normal text-charcoal transition-colors duration-200 focus:border-teal focus:outline-none';
+const row = 'grid grid-cols-2 gap-4 max-[600px]:grid-cols-1';
+---
+<form name={photo ? 'photo-assessment' : 'contact'} method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/thank-you" class="grid gap-4">
+  <input type="hidden" name="form-name" value={photo ? 'photo-assessment' : 'contact'} />
+  <p hidden><label>Do not fill: <input name="bot-field" /></label></p>
+  <div class={row}>
+    <label class={label}>Name<input name="name" required class={field} /></label>
+    <label class={label}>Email<input type="email" name="email" required class={field} /></label>
+  </div>
+  <div class={row}>
+    <label class={label}>Phone<input name="phone" class={field} /></label>
+    <label class={label}>Preferred clinic
+      <select name="clinic" class={field}>{site.locations.map((l) => <option>{l.name}</option>)}</select>
+    </label>
+  </div>
+  <label class={label}>Procedure of interest<input name="procedure" class={field} /></label>
+  {photo && <label class={label}>Photos (front, side, 45°)<input type="file" name="photos" accept="image/*" multiple class={field} /></label>}
+  <label class={label}>Message<textarea name="message" rows="5" class={field}></textarea></label>
+  <Button type="submit" class="justify-self-start">{photo ? 'Request photo assessment' : 'Send enquiry'}</Button>
+</form>

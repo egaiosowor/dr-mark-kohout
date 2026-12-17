@@ -1,0 +1,31 @@
+---
+import Section from './ui/Section.astro';
+import Eyebrow from './ui/Eyebrow.astro';
+import { home } from '../data/home';
+const a = home.approach;
+---
+<Section tone="alt">
+  <div data-reveal="up"><Eyebrow>{a.eyebrow}</Eyebrow></div>
+  <h2 data-reveal="up" class="max-w-[720px] [--d:.1s]">{a.heading}</h2>
+  <div class="mt-10 grid grid-cols-2 items-stretch gap-10 max-[900px]:grid-cols-1">
+    <div class="flex flex-col gap-5">
+      {a.points.map((p, i) => (
+        <div
+          data-reveal="up"
+          style={`--d:${(0.15 + i * 0.13).toFixed(2)}s`}
+          class="rounded-[4px] border border-l-[6px] border-[#dfe3e8] border-l-teal bg-white p-7"
+        >
+          <h3 class="mt-0">{p.title}</h3>
+          <p class="m-0">{p.text}</p>
+        </div>
+      ))}
+    </div>
+    <div data-reveal="right" class="relative min-h-[360px] overflow-hidden rounded-brand [--d:.2s] max-[900px]:aspect-[4/3] max-[900px]:min-h-0">
+      <img
+        src="/alexander-mass--nSpZ2i8duA-unsplash.webp"
+        alt="Patient-focused surgical consultation"
+        class="absolute inset-0 size-full object-cover"
+      />
+    </div>
+  </div>
+</Section>

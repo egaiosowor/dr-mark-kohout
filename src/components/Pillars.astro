@@ -1,0 +1,21 @@
+---
+import Section from './ui/Section.astro';
+import Eyebrow from './ui/Eyebrow.astro';
+import { home } from '../data/home';
+const p = home.pillars;
+---
+<Section>
+  <div class="mb-12 grid grid-cols-2 items-end gap-10 max-[960px]:grid-cols-1">
+    <div><Eyebrow>{p.eyebrow}</Eyebrow><h2>{p.heading}</h2></div>
+    <p>{p.text}</p>
+  </div>
+  <div class="grid grid-cols-4 gap-6 max-[960px]:grid-cols-2 max-[520px]:grid-cols-1">
+    {p.items.map((i) => (
+      <a href={i.href} class="rounded-brand border border-champagne bg-white px-3.5 pt-3.5 pb-[22px] no-underline transition-transform duration-200 hover:-translate-y-1">
+        <div class="mb-4 aspect-square rounded-[10px] bg-[linear-gradient(140deg,var(--color-alabaster),var(--color-champagne))]"></div>
+        <h3 class="mx-1.5 mt-0 mb-1">{i.title}</h3>
+        <p class="mx-1.5 my-0 text-[.92rem] text-muted">{i.text}</p>
+      </a>
+    ))}
+  </div>
+</Section>

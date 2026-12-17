@@ -1,0 +1,20 @@
+---
+import Section from './ui/Section.astro';
+import Eyebrow from './ui/Eyebrow.astro';
+import Button from './ui/Button.astro';
+import { home } from '../data/home';
+const a = home.about;
+---
+<Section tone="alt" inner="grid grid-cols-[minmax(0,400px)_minmax(0,540px)] items-center justify-center gap-[72px] max-[860px]:grid-cols-1 max-[860px]:gap-10">
+  <div data-reveal="left" class="max-[860px]:order-2 max-[860px]:max-w-[400px]">
+    {a.image
+      ? <img src={a.image} alt="Dr Mark Kohout" class="aspect-[3/4] w-full rounded-brand object-cover object-top" />
+      : <div class="grid aspect-[3/4] w-full place-items-center rounded-brand bg-[linear-gradient(160deg,var(--color-teal),var(--color-navy))] text-white">Photo</div>}
+  </div>
+  <div>
+    <div data-reveal="up" class="[--d:.15s]"><Eyebrow>{a.eyebrow}</Eyebrow></div>
+    <h2 data-reveal="up" class="[--d:.25s]">{a.heading}</h2>
+    <p data-reveal="up" class="[--d:.35s]">{a.text}</p>
+    <div data-reveal="up" class="[--d:.45s]"><Button href="/about">More about Dr Kohout</Button></div>
+  </div>
+</Section>

@@ -1,0 +1,80 @@
+---
+import Container from './ui/Container.astro';
+import Button from './ui/Button.astro';
+import { home } from '../data/home';
+const h = home.hero;
+const videoId = h.videoUrl?.match(/(?:youtu\.be\/|v=|embed\/)([A-Za-z0-9_-]{11})/)?.[1] ?? 'harT5QseNu8';
+---
+<section
+  class="relative flex min-h-[min(100svh,56.25vw_+_120px)] items-stretch overflow-hidden text-white
+    [background:var(--img,none)_70%_top/cover_no-repeat,linear-gradient(135deg,var(--color-navy)_0%,#1b4a5c_60%,var(--color-teal)_100%)]
+    max-[900px]:[background-position:86%_top,center]
+    min-[901px]:[@media(hover:hover)]:[background-attachment:fixed,scroll]"
+  style={h.image ? `--img:url(${h.image})` : undefined}
+>
+  <div aria-hidden="true" class="absolute inset-0
+    bg-[linear-gradient(90deg,rgba(20,40,75,.85)_0%,rgba(20,40,75,.45)_50%,rgba(20,40,75,.1)_100%),linear-gradient(0deg,rgba(20,40,75,.6),transparent_40%)]
+    max-[960px]:bg-[linear-gradient(180deg,rgba(20,40,75,.85)_0%,rgba(20,40,75,.45)_84px,transparent_180px),linear-gradient(90deg,rgba(20,40,75,.85)_0%,rgba(20,40,75,.45)_50%,rgba(20,40,75,.1)_100%),linear-gradient(0deg,rgba(20,40,75,.6),transparent_40%)]"></div>
+  <Container class="relative flex items-center justify-between gap-10 pt-[100px] pb-12 max-[900px]:flex-col max-[900px]:items-stretch max-[900px]:justify-center max-[900px]:gap-6 max-[900px]:pb-9">
+    <div>
+      <h1 data-reveal="up" class="mb-5 max-w-[24ch] text-[70px] leading-[1.02] text-white max-[900px]:text-[44px]">{h.heading}</h1>
+      <div class="max-w-[440px]">
+        <p data-reveal="up" class="mt-0 mb-6 text-[18px] text-[#e8ecf2] [--d:.15s]">{h.text}</p>
+        <div data-reveal="up" class="[--d:.28s]"><Button href="/contact">Book a Consultation</Button></div>
+      </div>
+    </div>
+    <button
+      type="button"
+      data-hero-badge
+      data-video-id={videoId}
+      data-reveal="up"
+      aria-label="Play video about Dr Mark Kohout"
+      class="group relative grid size-[170px] shrink-0 cursor-pointer place-items-center self-end rounded-full border-0 bg-transparent p-0 text-white [--d:.35s] max-[900px]:size-[130px]"
+    >
+      <svg viewBox="0 0 200 200" data-ring class="absolute inset-0 animate-spin-slow motion-reduce:animate-none" aria-hidden="true">
+        <defs><path id="c" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
+        <text class="fill-white font-sub text-[12px] tracking-[.08em]"><textPath href="#c" textLength="498">MEET DR KOHOUT · MEET DR KOHOUT · </textPath></text>
+      </svg>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="ml-[3px] block transition duration-250 group-hover:scale-120 group-hover:text-champagne group-focus-visible:scale-120 group-focus-visible:text-champagne">
+        <polygon points="6,4 20,12 6,20" fill="currentColor" />
+      </svg>
+    </button>
+  </Container>
+</section>
+<dialog id="video-lightbox" aria-label="Introduction video" class="m-auto w-full max-w-[min(960px,92vw)] overflow-visible border-0 bg-transparent p-0 backdrop:bg-navy/86 backdrop:backdrop-blur-[6px]">
+  <div class="relative w-full">
+    <button type="button" data-lb-close aria-label="Close video" class="absolute -top-11 right-0 grid size-[38px] cursor-pointer place-items-center rounded-full border border-white/35 bg-navy/70 text-2xl leading-none text-white hover:border-teal hover:bg-teal">&times;</button>
+    <div data-lb-frame class="relative aspect-video w-full overflow-hidden rounded-brand bg-black shadow-[0_24px_64px_rgba(0,0,0,.45)] [&_iframe]:absolute [&_iframe]:inset-0 [&_iframe]:size-full [&_iframe]:border-0"></div>
+  </div>
+</dialog>
+<script>
+  const badge = document.querySelector<HTMLElement>('[data-hero-badge]');
+  const ring = badge?.querySelector<SVGSVGElement>('[data-ring]');
+  if (badge && ring) {
+    const setRate = (rate: number) => {
+      const anim = ring.getAnimations()[0];
+      if (anim) anim.playbackRate = rate;
+    };
+    badge.addEventListener('mouseenter', () => setRate(-1));
+    badge.addEventListener('mouseleave', () => setRate(1));
+  }
+  const dialog = document.getElementById('video-lightbox') as HTMLDialogElement | null;
+  const frame = dialog?.querySelector<HTMLElement>('[data-lb-frame]');
+  const closeBtn = dialog?.querySelector<HTMLButtonElement>('[data-lb-close]');
+  if (badge && dialog && frame) {
+    const openVideo = () => {
+      const id = badge.dataset.videoId;
+      if (!id) return;
+      frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Dr Mark Kohout video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      dialog.showModal();
+    };
+    badge.addEventListener('click', openVideo);
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      frame.innerHTML = '';
+    });
+  }
+</script>

@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Section from '../components/ui/Section.astro';
+import Prose from '../components/ui/Prose.astro';
+import Button from '../components/ui/Button.astro';
+import { site } from '../data/site';
+const memberships = ['Australian Society of Plastic Surgeons (ASPS)','Australasian Society of Aesthetic Plastic Surgeons (ASAPS)','Royal Australasian College of Surgeons (FRACS)'];
+---
+<Base overlay title="About Dr Mark Kohout">
+  <PageHead eyebrow="About" title="Dr Mark Kohout – Specialist Plastic Surgeon in Sydney and Orange" lead={`MBBS (Syd), FRACS (Plast) · AHPRA ${site.ahpra}`} image="/about-header.webp" />
+  <Section inner="grid grid-cols-[minmax(0,380px)_minmax(0,640px)] items-center justify-center gap-16 max-[860px]:grid-cols-1 max-[860px]:gap-10">
+    <div data-reveal="left" class="max-[860px]:order-last max-[860px]:mx-auto max-[860px]:w-full max-[860px]:max-w-[380px]">
+      <img src="/Dr-Mark-Kohout.webp" alt="Dr Mark Kohout, Specialist Plastic Surgeon" class="aspect-[3/4] w-full rounded-brand object-cover object-top" />
+    </div>
+    <Prose class="max-w-none">
+      <div data-reveal="up" class="not-prose mb-5 [--d:.1s]">
+        <h2 class="m-0">Qualifications &amp; Experience</h2>
+      </div>
+      <p data-reveal="up" class="mt-0 [--d:.18s]">Dr Kohout is a fully qualified Specialist Plastic Surgeon with over 25 years of experience in plastic and reconstructive surgery. Based in central Sydney, with consulting appointments in Orange, he is accredited by the Royal Australasian College of Surgeons (RACS), the only recognised training body for Specialist Plastic Surgeons in Australia.</p>
+      <p data-reveal="up" class="[--d:.24s]">He is registered with the Australian Health Practitioner Regulation Agency (AHPRA, {site.ahpra}) and is a member of:</p>
+      <ul data-reveal="up" class="mb-0 [--d:.3s]">{memberships.map(m => <li>{m}</li>)}</ul>
+      <div data-reveal="up" class="not-prose mt-7 [--d:.36s]">
+        <Button href="https://drmarkkohout.com.au/wp-content/uploads/2026/10/MKO-Bio-sheets-for-Dr-Kohout.pdf" target="_blank" rel="noopener noreferrer">
+          See Dr Mark Kohout Bio Sheet
+        </Button>
+      </div>
+    </Prose>
+  </Section>
+  <Section tone="alt">
+  <Prose class="mx-auto">
+    <div data-reveal="up">
+      <h2 class="mt-0">Training and background</h2>
+      <p>Dr Kohout completed his medical degree at the University of Sydney, followed by extensive training in plastic and reconstructive surgery in Australia and overseas, including time in the United Kingdom, Europe and the United States, working with well-established surgeons across a variety of techniques.</p>
+      <p>This background supports a practice that includes both reconstructive surgery and a wide range of cosmetic procedures, tailored to each patient’s goals and medical needs.</p>
+    </div>
+
+    <div data-reveal="up">
+      <h2>Reconstructive and cosmetic surgery</h2>
+      <p>Dr Kohout’s practice includes reconstructive surgery to address functional or medical concerns, and cosmetic procedures for patients seeking specific aesthetic changes. In some cases, reconstructive procedures may be eligible for Medicare or private health insurance rebates when surgery is medically required and meets strict clinical criteria. For example:</p>
+      <ul>
+        <li><a href="/procedures/eyelid-surgery">Eyelid surgery</a> where excess skin affects vision</li>
+        <li><a href="/procedures/breast-reduction">Breast reduction</a> to help with ongoing neck or back pain</li>
+        <li><a href="/procedures/abdominoplasty">Abdominoplasty</a> after major weight loss, particularly where excess skin causes irritation or hygiene concerns</li>
+      </ul>
+      <p>Eligibility is assessed individually, and a GP referral may be required.</p>
+    </div>
+
+    <div data-reveal="up">
+      <h2>A patient-focused approach</h2>
+      <p>Choosing a plastic surgeon is a personal and important decision. In Australia, only doctors who have completed accredited training through the RACS and hold FRACS (Plast) are legally recognised as Specialist Plastic Surgeons.</p>
+      <p>Dr Kohout is involved at every stage of your journey, from initial consultation through surgery and follow-up, with a focus on informed decision-making and open communication. Whether you are exploring cosmetic surgery or need reconstructive care, the practice aims to help you understand what is involved and what to expect.</p>
+    </div>
+  </Prose>
+  </Section>
+</Base>
