@@ -1,0 +1,161 @@
+backend:
+  name: git-gateway
+  branch: main
+publish_mode: editorial_workflow
+media_folder: public/uploads
+public_folder: /uploads
+site_url: https://drmarkkohout.com.au
+
+collections:
+  - name: procedures
+    label: Procedures
+    folder: src/content/procedures
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Category, name: category, widget: select, options: [face, breast, body, genital] }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Image, name: image, widget: image, required: false }
+      - { label: Order, name: order, widget: number, default: 100 }
+      - { label: Body, name: body, widget: markdown }
+  - name: prices
+    label: Pricing
+    folder: src/content/prices
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    fields:
+      - { label: Order, name: order, widget: number, default: 100 }
+      - { label: Page Title, name: title, widget: string }
+      - { label: Short Label, name: shortLabel, widget: string }
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - { label: Breast Surgery, value: breast }
+          - { label: Body Surgery, value: body }
+          - { label: Face Surgery, value: face }
+          - { label: Skin Surgery, value: skin }
+          - { label: Genital Surgery, value: genital }
+      - { label: Meta Description, name: metaDescription, widget: text }
+      - { label: Lead, name: lead, widget: text }
+      - { label: Intro, name: intro, widget: text }
+      - { label: Medicare Note, name: medicareNote, widget: text }
+      - label: Medicare Procedure Slugs
+        name: medicareProcedureSlugs
+        widget: list
+        required: false
+        field: { label: Procedure Slug, name: slug, widget: string }
+      - label: Price Items
+        name: priceItems
+        widget: list
+        required: false
+        fields:
+          - { label: Procedure Title, name: title, widget: string }
+          - { label: Starting Price, name: price, widget: string, hint: "e.g. From $12,790 or POA" }
+          - { label: Surgeon Fee, name: surgeonFee, widget: string, required: false }
+          - { label: Assistant / Extras Fee, name: asstExtrasFee, widget: string, required: false }
+          - { label: Anaesthetist Fee, name: anaesthetistFee, widget: string, required: false }
+          - { label: Description, name: description, widget: text }
+          - { label: Procedure Slug, name: procedureSlug, widget: string, required: false }
+          - { label: Show Guide, name: showGuide, widget: boolean, required: false }
+          - { label: Medicare Eligible Note, name: medicareNote, widget: boolean, required: false }
+      - { label: Category Terms Title, name: categoryTermsTitle, widget: string, required: false }
+      - label: Category Terms
+        name: categoryTerms
+        widget: list
+        required: false
+        field: { label: Term, name: term, widget: string }
+  - name: shop
+    label: Shop Products
+    folder: src/content/shop
+    format: json
+    extension: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    fields:
+      - { label: Order, name: order, widget: number, default: 100 }
+      - { label: Product Name, name: name, widget: string }
+      - { label: SKU, name: sku, widget: string }
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - Post-Op Garments
+          - Scar Care
+          - Clinical Skincare
+          - Recovery Kits
+          - Books
+      - { label: Price (AUD), name: price, widget: number, value_type: float, min: 0 }
+      - { label: Compare At Price (AUD), name: compareAtPrice, widget: number, value_type: float, min: 0, required: false }
+      - { label: Badge, name: badge, widget: string, required: false, hint: "e.g. Bestseller, New, Save $25" }
+      - { label: Product Image, name: image, widget: image, required: false, hint: "Optional uploaded photo; falls back to the illustration preset below if empty." }
+      - label: Illustration Preset
+        name: visual
+        widget: select
+        default: serum
+        options:
+          - { label: Serum / Gel Tube, value: serum }
+          - { label: Silicone Sheets, value: sheets }
+          - { label: Compression Bra, value: bra }
+          - { label: Abdominal Binder, value: binder }
+          - { label: Full Body Garment, value: bodysuit }
+          - { label: Cleanser Pump, value: cleanser }
+          - { label: Mineral SPF, value: spf }
+          - { label: Recovery Balm Jar, value: balm }
+          - { label: Recovery Kit, value: kit }
+          - { label: Book (Navy), value: book }
+          - { label: Book (Teal), value: book-teal }
+      - { label: Short Description, name: shortDescription, widget: text }
+      - { label: Full Description, name: description, widget: text }
+      - label: Key Details
+        name: details
+        widget: list
+        field: { label: Detail, name: detail, widget: string }
+      - { label: Variant Label, name: variantLabel, widget: string, required: false, hint: "e.g. Size, Format, Volume" }
+      - label: Variants
+        name: variants
+        widget: list
+        required: false
+        field: { label: Variant, name: variant, widget: string }
+  - name: faqs
+    label: FAQs
+    folder: src/content/faqs
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    fields:
+      - { label: Question, name: question, widget: string }
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - { label: Top Questions, value: top-questions }
+          - { label: General, value: general }
+          - { label: Cost & Financing, value: cost-financing }
+          - { label: Preparing for Surgery, value: preparing }
+          - { label: Booking Surgery, value: booking }
+          - { label: Consultation, value: consultation }
+          - { label: Access & Transportation, value: access-transport }
+          - { label: Surgery & Hospitals, value: surgery }
+          - { label: Recovery & Aftercare, value: recovery }
+      - { label: Order, name: order, widget: number, default: 100 }
+      - { label: Answer, name: body, widget: markdown }
+  - name: blog
+    label: Blog
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Date, name: date, widget: datetime }
+      - { label: Author, name: author, widget: string, default: "Dr Mark Kohout" }
+      - { label: Thumbnail Image, name: image, widget: image, required: false }
+      - { label: Summary, name: summary, widget: text }
+      - { label: Body, name: body, widget: markdown }
