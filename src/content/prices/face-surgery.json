@@ -1,0 +1,197 @@
+{
+  "order": 3,
+  "category": "face",
+  "shortLabel": "Face Surgery",
+  "title": "Face Surgery Pricing",
+  "metaDescription": "Guide to facial plastic surgery costs including facelift, eyelid surgery, neck lift, brow lift and otoplasty with Dr Mark Kohout in Sydney and Orange.",
+  "lead": "Cost guidance for facelift, eyelid surgery, neck lift, brow lift, otoplasty and facial contouring procedures in Sydney and Orange.",
+  "intro": "Indicative inclusive starting prices in AUD for facial procedures (combining surgeon fee, assistant/extras and anaesthetist fee; hospital fees not included). An itemised written quote is prepared after your personal assessment.",
+  "medicareNote": "Most facial procedures are cosmetic and do not attract a Medicare rebate. However, upper eyelid surgery (blepharoplasty) where excess skin measurably obstructs vision—or certain reconstructive ear procedures—may qualify for a Medicare item number if strict clinical criteria are met and a GP referral is provided.",
+  "medicareProcedureSlugs": [
+    "eyelid-surgery",
+    "otoplasty"
+  ],
+  "priceItems": [
+    {
+      "title": "Ponytail Lift",
+      "price": "From $13,490",
+      "surgeonFee": "$11,990",
+      "anaesthetistFee": "$1,500",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "facelift"
+    },
+    {
+      "title": "Brow Lift",
+      "price": "From $6,390",
+      "surgeonFee": "$4,990",
+      "anaesthetistFee": "$1,400",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "brow-lift"
+    },
+    {
+      "title": "Upper Eyelid Reduction",
+      "price": "From $6,990",
+      "surgeonFee": "$6,990",
+      "anaesthetistFee": "$0",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "eyelid-surgery",
+      "medicareNote": true
+    },
+    {
+      "title": "Lower Eyelid Reduction",
+      "price": "From $8,390",
+      "surgeonFee": "$6,990",
+      "anaesthetistFee": "$1,400",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "eyelid-surgery"
+    },
+    {
+      "title": "Upper & Lower Eyelid Reduction",
+      "price": "From $11,790",
+      "surgeonFee": "$9,990",
+      "anaesthetistFee": "$1,800",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "eyelid-surgery"
+    },
+    {
+      "title": "Midface / S-Lift / MACS Lift",
+      "price": "From $17,600",
+      "surgeonFee": "$14,900",
+      "anaesthetistFee": "$2,700",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "facelift"
+    },
+    {
+      "title": "Full Face SMAS or Deep Plane and Neck Lift",
+      "price": "From $23,400",
+      "surgeonFee": "$19,900",
+      "anaesthetistFee": "$3,500",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "facelift"
+    },
+    {
+      "title": "Facial Surgery – Facelift, Neck Lift, Brow Lift & Upper Lids (Facial Refresh)",
+      "price": "From $41,490",
+      "surgeonFee": "$36,990",
+      "anaesthetistFee": "$4,500",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "facelift"
+    },
+    {
+      "title": "Complete Facial Surgery (Facelift, Neck Lift, Brow Lift, Upper & Lower Blepharoplasty, Laser Skin Resurfacing, Lip Lift & Facial Fat Grafting)",
+      "price": "From $54,990",
+      "surgeonFee": "$49,990",
+      "anaesthetistFee": "$5,000",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "facelift"
+    },
+    {
+      "title": "Laser Resurfacing CO2",
+      "price": "From $4,000",
+      "surgeonFee": "$2,900",
+      "anaesthetistFee": "$1,100",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you."
+    },
+    {
+      "title": "Chin Implant",
+      "price": "From $10,000",
+      "surgeonFee": "$6,900",
+      "asstExtrasFee": "$900",
+      "anaesthetistFee": "$2,200",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "facial-implants"
+    },
+    {
+      "title": "Genioplasty or Chin Implant",
+      "price": "From $19,680",
+      "surgeonFee": "$16,990",
+      "asstExtrasFee": "$990",
+      "anaesthetistFee": "$1,700",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "genioplasty",
+      "medicareNote": true
+    },
+    {
+      "title": "Otoplasty (Both Ears)",
+      "price": "From $12,180",
+      "surgeonFee": "$9,990",
+      "asstExtrasFee": "$490",
+      "anaesthetistFee": "$1,700",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "otoplasty",
+      "medicareNote": true
+    },
+    {
+      "title": "Ear Lobe Reduction",
+      "price": "From $6,490",
+      "surgeonFee": "$6,490",
+      "anaesthetistFee": "$0",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "otoplasty"
+    },
+    {
+      "title": "Split Earlobe Repair (Each)",
+      "price": "From $2,790",
+      "surgeonFee": "$2,790",
+      "anaesthetistFee": "$0",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "otoplasty",
+      "medicareNote": true
+    },
+    {
+      "title": "Buccal Fat Removal (Pair)",
+      "price": "From $6,490",
+      "surgeonFee": "$6,490",
+      "anaesthetistFee": "$0",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "buccal-fat-removal"
+    },
+    {
+      "title": "Lip Lift",
+      "price": "From $3,300",
+      "surgeonFee": "$3,300",
+      "anaesthetistFee": "$0",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "upper-lip-lift"
+    },
+    {
+      "title": "Scalp Reduction / Forehead Reduction / Hairline Lowering Surgery",
+      "price": "From $9,400",
+      "surgeonFee": "$7,900",
+      "anaesthetistFee": "$1,500",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you."
+    },
+    {
+      "title": "Neck Liposuction and RF Tightening (Chin & Neck) + Suture Lift",
+      "price": "From $9,990",
+      "surgeonFee": "$9,990",
+      "anaesthetistFee": "$0",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "neck-lift"
+    },
+    {
+      "title": "Dimple Surgery (Single)",
+      "price": "From $3,490",
+      "surgeonFee": "$3,490",
+      "anaesthetistFee": "$0",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "dimple-creation-surgery"
+    },
+    {
+      "title": "Cheek Implants",
+      "price": "From $14,500",
+      "surgeonFee": "$9,900",
+      "asstExtrasFee": "$2,800",
+      "anaesthetistFee": "$1,800",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "facial-implants"
+    },
+    {
+      "title": "Neck Lift",
+      "price": "From $19,900",
+      "surgeonFee": "$19,900",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "neck-lift"
+    }
+  ]
+}

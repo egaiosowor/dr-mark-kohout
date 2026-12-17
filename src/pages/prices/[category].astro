@@ -1,0 +1,242 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/ui/Section.astro';
+import Eyebrow from '../../components/ui/Eyebrow.astro';
+import Prose from '../../components/ui/Prose.astro';
+import Button from '../../components/ui/Button.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const priceEntries = (await getCollection('prices')).sort(
+    (a, b) => a.data.order - b.data.order
+  );
+  return priceEntries.map((entry) => ({
+    params: { category: entry.id },
+    props: { config: entry.data },
+  }));
+}
+
+const { config } = Astro.props as { config: CollectionEntry<'prices'>['data'] };
+const showTerms = config.category === 'breast';
+
+const procedures = (await getCollection('procedures'))
+  .filter((p) => (p.data.category as string) === config.category)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const allBlogPosts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const relatedPosts = allBlogPosts
+  .filter((p) =>
+    `${p.id} ${p.data.title} ${p.data.summary}`.toLowerCase().includes(config.category)
+  )
+  .slice(0, 3);
+---
+<Base title={config.title} description={config.metaDescription}>
+  <!-- Our Prices -->
+  <Section tone="alt" class="border-b border-champagne/40">
+    <div class="mb-16 max-w-[760px] max-[800px]:mb-12">
+      <h1 data-reveal="up" class="m-0 mb-3 text-[clamp(2.2rem,4vw,3.1rem)]">{config.title}</h1>
+      <p data-reveal="up" class="m-0 text-muted [--d:.08s]">{config.intro}</p>
+    </div>
+
+    {config.priceItems ? (
+      <div class="grid gap-3">
+        {config.priceItems.map((item, i) => (
+          <details
+            open={i === 0}
+            data-reveal="up"
+            style={`--d:${Math.min(i * 0.05, 0.2).toFixed(2)}s`}
+            class="group rounded-brand border border-champagne/80 bg-white px-6 py-5 transition-colors duration-200 hover:border-teal/50 open:border-teal/60 max-[640px]:px-5 max-[640px]:py-4"
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+              <div class="flex min-w-0 flex-1 items-baseline justify-between gap-x-8 gap-y-1.5 pr-2 max-[640px]:flex-col max-[640px]:items-start">
+                <h3 class="m-0 max-w-[46ch] font-display text-[1.5rem] leading-[1.2] font-bold text-navy max-[640px]:text-[1.3rem]">
+                  {item.title}
+                </h3>
+                <span class="shrink-0 bg-[linear-gradient(90deg,var(--color-navy)_0%,#2e6f7e_100%)] bg-clip-text font-display text-[1.45rem] leading-none font-bold text-transparent max-[640px]:text-[1.25rem]">
+                  {item.price}
+                </span>
+              </div>
+              <span
+                aria-hidden="true"
+                class="shrink-0 text-[1.5rem] leading-none font-normal text-teal before:content-['+'] group-open:before:content-['−']"
+              />
+            </summary>
+            <div class="animate-subtle-in mt-4 border-t border-champagne/50 pt-4">
+              {(item.surgeonFee || item.asstExtrasFee || item.anaesthetistFee) && (
+                <dl class="m-0 mb-3.5 flex flex-wrap gap-x-6 gap-y-2 text-[0.88rem]">
+                  {item.surgeonFee && (
+                    <div class="flex items-baseline gap-1.5">
+                      <dt class="font-medium text-muted">Surgeon fee from:</dt>
+                      <dd class="m-0 font-semibold text-navy">{item.surgeonFee}</dd>
+                    </div>
+                  )}
+                  {item.asstExtrasFee && item.asstExtrasFee !== '$0' && (
+                    <div class="flex items-baseline gap-1.5">
+                      <dt class="font-medium text-muted">Asst / extras from:</dt>
+                      <dd class="m-0 font-semibold text-navy">{item.asstExtrasFee}</dd>
+                    </div>
+                  )}
+                  {item.anaesthetistFee && item.anaesthetistFee !== '$0' && (
+                    <div class="flex items-baseline gap-1.5">
+                      <dt class="font-medium text-muted">Anaesthetist from:</dt>
+                      <dd class="m-0 font-semibold text-navy">{item.anaesthetistFee}</dd>
+                    </div>
+                  )}
+                </dl>
+              )}
+              <p class="m-0 max-w-[72ch] text-[0.95rem] leading-[1.7] text-muted">
+                {item.description}
+              </p>
+            </div>
+          </details>
+        ))}
+      </div>
+    ) : (
+      <div class="grid gap-3">
+        {procedures.map((p, i) => (
+          <details
+            open={i === 0}
+            data-reveal="up"
+            style={`--d:${Math.min(i * 0.05, 0.2).toFixed(2)}s`}
+            class="group rounded-brand border border-champagne/80 bg-white px-6 py-5 transition-colors duration-200 hover:border-teal/50 open:border-teal/60 max-[640px]:px-5 max-[640px]:py-4"
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+              <div class="flex min-w-0 flex-1 items-baseline justify-between gap-x-8 gap-y-1.5 pr-2 max-[640px]:flex-col max-[640px]:items-start">
+                <h3 class="m-0 max-w-[46ch] font-display text-[1.5rem] leading-[1.2] font-bold text-navy max-[640px]:text-[1.3rem]">
+                  {p.data.title}
+                </h3>
+                <span class="shrink-0 font-sub text-[0.9rem] font-semibold text-teal">
+                  Quoted at consultation
+                </span>
+              </div>
+              <span
+                aria-hidden="true"
+                class="shrink-0 text-[1.5rem] leading-none font-normal text-teal before:content-['+'] group-open:before:content-['−']"
+              />
+            </summary>
+            <div class="animate-subtle-in mt-4 border-t border-champagne/50 pt-4">
+              <p class="m-0 max-w-[72ch] text-[0.95rem] leading-[1.7] text-muted">
+                {p.data.summary}
+              </p>
+            </div>
+          </details>
+        ))}
+      </div>
+    )}
+
+    <p data-reveal="fade" class="mt-6 mb-0 text-[0.82rem] text-muted [--d:.12s]">
+      *Inclusive starting prices are in AUD and combine the surgeon fee, assistant/extras (where applicable) and anaesthetist fee. Hospital fees are not included. Exact fees are confirmed in writing after an individual consultation with Dr Mark Kohout.
+    </p>
+  </Section>
+
+  <!-- Terms & Conditions (Breast Surgery only) -->
+  {showTerms && (
+    <Section>
+      <Prose class="mx-auto">
+        <div data-reveal="up">
+          <h2 class="mt-0">Terms &amp; Conditions</h2>
+        </div>
+
+        <div data-reveal="up">
+          <h3>Pricing Terms</h3>
+          <ul>
+            <li>All breast surgery pricing are inclusive of GST</li>
+            <li>Prices include surgeon fees, anaesthetic costs and breast Implant costs (if req)</li>
+            <li>A facility fee is applicable to all procedures and the cost depends upon the particular facility used and hours of surgery required</li>
+          </ul>
+        </div>
+
+        <div data-reveal="up">
+          <h3>General Policies &amp; Payments</h3>
+          <ul>
+            <li>All operations are subject to medical approval</li>
+            <li>Procedure dates are subject to availability</li>
+            <li>Final payments must be made 21 days prior to the surgical date. Surgery may be cancelled if payment is not settled prior to 21 days</li>
+          </ul>
+        </div>
+
+        <div data-reveal="up">
+          <h3>Cancellation Policies</h3>
+          <ul>
+            <li>Surgery booking fee is not refundable</li>
+            <li>Consultation fee is non-refundable</li>
+            <li>No refund policies are in place for unexpected cancellations of surgeries on the day due to medical reasons. Subsequent procedure will not be charged except for anaesthetic and facility fee</li>
+            <li>Any procedure that is cancelled due to undisclosed medical conditions or harmful personal habits (example: drug use) will be non-refundable</li>
+          </ul>
+        </div>
+
+        <div data-reveal="up">
+          <h3>Breast Surgery Terms</h3>
+          <ul>
+            <li>Breast Augmentation price doesn’t cover correction for Tubular Breasts</li>
+            <li>Price valid for Breast Augmentations that do not involve correction of Breast Ptosis, Constricted Breast, Breast Asymmetry, Re-implantation or Crescent Lifts</li>
+          </ul>
+        </div>
+
+        <div data-reveal="up">
+          <h3>Liposuction Surgery Terms</h3>
+          <ul>
+            <li>Patient satisfaction with liposuction results can only be assessed if the patient presents at same weight as at the initial surgery date</li>
+            <li>Additional anaesthetic and facility fees will be applied if two separate liposuction procedures are performed</li>
+          </ul>
+        </div>
+      </Prose>
+
+      <div class="mt-12 grid grid-cols-2 gap-10 border-t border-champagne/60 pt-10 max-[860px]:grid-cols-1">
+        <div data-reveal="up">
+          <Eyebrow>Medicare &amp; Health Funds</Eyebrow>
+          <h3 class="mt-0 mb-3 text-[1.6rem]">Rebates &amp; eligibility</h3>
+          <p class="mt-0 mb-0 text-[0.95rem] text-muted">{config.medicareNote}</p>
+        </div>
+        <div data-reveal="up" class="[--d:.1s]">
+          <Eyebrow>Payment Options</Eyebrow>
+          <h3 class="mt-0 mb-3 text-[1.6rem]">Payments &amp; financing</h3>
+          <p class="mt-0 mb-0 text-[0.95rem] text-muted">
+            Our clinic accepts <strong>cash, EFTPOS, direct deposit, Visa and Mastercard</strong> (no AMEX). Advance prepayment and independent medical finance options are available; early release of superannuation may apply in limited circumstances, though we do not encourage using super for surgery.
+          </p>
+        </div>
+      </div>
+    </Section>
+  )}
+
+  <!-- Related Blog Posts -->
+  {relatedPosts.length > 0 && (
+    <Section tone={showTerms ? 'alt' : 'default'} class="border-t border-champagne/40">
+      <div class="grid grid-cols-[1fr_auto] items-end gap-x-6 gap-y-12 max-[640px]:grid-cols-1 max-[640px]:gap-y-8">
+        <h2 data-reveal="up" class="m-0 text-[clamp(1.75rem,3vw,2.4rem)]">Related blog posts</h2>
+        <div class="col-span-full grid grid-cols-3 gap-6 max-[960px]:grid-cols-2 max-[640px]:grid-cols-1">
+          {relatedPosts.map((p, i) => (
+            <BlogCard post={p} delay={`${(0.08 + i * 0.08).toFixed(2)}s`} />
+          ))}
+        </div>
+        <div data-reveal="up" class="col-start-2 row-start-1 [--d:.1s] max-[640px]:col-start-1 max-[640px]:row-start-auto max-[640px]:justify-self-center">
+          <Button href="/blog" variant="ghost">View all articles</Button>
+        </div>
+      </div>
+    </Section>
+  )}
+
+  <!-- Bottom CTA -->
+  <Section tone={showTerms !== (relatedPosts.length > 0) ? 'alt' : 'default'} class="border-t border-champagne/50">
+    <div class="mx-auto max-w-[720px] text-center">
+      <div data-reveal="up"><Eyebrow>Personalised Quote</Eyebrow></div>
+      <h2 data-reveal="up" class="mb-3 [--d:.08s]">Arrange a consultation for an itemised estimate</h2>
+      <p data-reveal="up" class="mt-0 mb-7 text-muted [--d:.14s]">
+        Speak with our team in Glebe (Sydney) or Orange on{' '}
+        <a href={`tel:${site.phone.replace(/\s+/g, '')}`} class="font-semibold text-navy no-underline hover:text-teal">{site.phone}</a>{' '}
+        or book a consultation online to receive a tailored written quote.
+      </p>
+      <div data-reveal="up" class="flex flex-wrap items-center justify-center gap-3 [--d:.2s]">
+        <Button href="/contact">Book a Consultation</Button>
+        <Button href="/faq#cost-financing" variant="ghost">Cost &amp; Financing FAQs</Button>
+      </div>
+      <p data-reveal="fade" class="mt-8 mb-0 text-[0.78rem] text-[#5b6570] [--d:.24s]">
+        {site.disclaimer}
+      </p>
+    </div>
+  </Section>
+</Base>

@@ -1,0 +1,72 @@
+{
+  "order": 5,
+  "category": "genital",
+  "shortLabel": "Genital Surgery",
+  "title": "Genital Surgery Pricing",
+  "metaDescription": "Guide to labiaplasty, vaginoplasty and intimate surgery costs with Specialist Plastic Surgeon Dr Mark Kohout in Sydney and Orange.",
+  "lead": "Discreet, transparent cost guidance for labiaplasty, vaginoplasty and reconstructive intimate surgery in Sydney and Orange.",
+  "intro": "Indicative inclusive starting prices in AUD for intimate surgery procedures (combining surgeon fee, assistant/extras and anaesthetist fee; hospital fees not included). Dr Kohout discusses your concerns privately during consultation, after which our team provides a confidential, itemised written quote.",
+  "medicareNote": "Intimate procedures are generally classified as cosmetic and are not covered by Medicare. In limited reconstructive cases where strict clinical criteria are met—such as documented functional discomfort or congenital/post-obstetric reconstruction—eligibility for a Medicare item number can be assessed individually with a GP referral.",
+  "medicareProcedureSlugs": [
+    "labiaplasty",
+    "vaginoplasty"
+  ],
+  "priceItems": [
+    {
+      "title": "Labiaplasty",
+      "price": "From $11,490",
+      "surgeonFee": "$9,990",
+      "anaesthetistFee": "$1,500",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "labiaplasty",
+      "showGuide": true,
+      "medicareNote": true
+    },
+    {
+      "title": "Vaginal Tightening",
+      "price": "From $11,790",
+      "surgeonFee": "$9,990",
+      "anaesthetistFee": "$1,800",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "vaginoplasty",
+      "showGuide": true,
+      "medicareNote": true
+    },
+    {
+      "title": "Labiaplasty with Vaginal Tightening",
+      "price": "From $18,390",
+      "surgeonFee": "$15,990",
+      "anaesthetistFee": "$2,400",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "labiaplasty",
+      "showGuide": true
+    },
+    {
+      "title": "Hymen Reconstruction",
+      "price": "From $5,990",
+      "surgeonFee": "$5,990",
+      "anaesthetistFee": "$0",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "hymen-reconstruction",
+      "showGuide": true
+    },
+    {
+      "title": "Outer Labia Reduction",
+      "price": "From $11,490",
+      "surgeonFee": "$9,990",
+      "anaesthetistFee": "$1,500",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "labiaplasty",
+      "showGuide": true
+    },
+    {
+      "title": "Outer Labia Augmentation or Plumping",
+      "price": "From $8,490",
+      "surgeonFee": "$6,990",
+      "anaesthetistFee": "$1,500",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "labiaplasty",
+      "showGuide": true
+    }
+  ]
+}

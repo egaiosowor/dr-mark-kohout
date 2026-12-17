@@ -1,0 +1,181 @@
+{
+  "order": 2,
+  "category": "body",
+  "shortLabel": "Body Surgery",
+  "title": "Body Surgery Pricing",
+  "metaDescription": "Guide to body contouring surgery costs including abdominoplasty, liposuction, body lift, arm and thigh reduction with Dr Mark Kohout in Sydney and Orange.",
+  "lead": "Clear cost guidance for abdominoplasty, body lift, liposuction, arm reduction and thigh lift surgery in Sydney and Orange.",
+  "intro": "Indicative inclusive starting prices in AUD for body contouring procedures (combining surgeon fee, assistant/extras and anaesthetist fee; hospital fees not included). A tailored written quote is provided after Dr Kohout assesses your anatomy and goals in consultation.",
+  "medicareNote": "Reconstructive body procedures—such as abdominoplasty after significant weight loss or pregnancy-related abdominal wall separation where strict clinical criteria are satisfied—may be eligible for a Medicare item number and private hospital cover contribution. Eligibility is assessed individually during consultation with a valid GP referral.",
+  "medicareProcedureSlugs": [
+    "abdominoplasty",
+    "extended-abdominoplasty",
+    "fdl-abdominoplasty",
+    "body-lift",
+    "arm-reduction",
+    "thigh-lift"
+  ],
+  "priceItems": [
+    {
+      "title": "Full Abdominoplasty (inc. Liposuction, Muscle Repair & Pubic Lift)",
+      "price": "From $21,680",
+      "surgeonFee": "$17,990",
+      "asstExtrasFee": "$790",
+      "anaesthetistFee": "$2,900",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "abdominoplasty",
+      "showGuide": true,
+      "medicareNote": true
+    },
+    {
+      "title": "Lower (Mini) Abdominoplasty – Partial Tummy Tuck",
+      "price": "From $12,370",
+      "surgeonFee": "$9,990",
+      "asstExtrasFee": "$690",
+      "anaesthetistFee": "$1,690",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "abdominoplasty",
+      "showGuide": true,
+      "medicareNote": true
+    },
+    {
+      "title": "Extended, Radical or Fleur-de-Lis Abdominoplasty (with Pubic Lift & Full Abdo, Flank & Mons Lipo)",
+      "price": "From $24,490",
+      "surgeonFee": "$19,900",
+      "asstExtrasFee": "$1,290",
+      "anaesthetistFee": "$3,300",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "extended-abdominoplasty",
+      "medicareNote": true
+    },
+    {
+      "title": "Liposuction / Liposculpture / Liposoft",
+      "price": "From $9,490",
+      "surgeonFee": "$7,990",
+      "anaesthetistFee": "$1,500",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "liposuction",
+      "showGuide": true
+    },
+    {
+      "title": "Thigh Reduction / Lift",
+      "price": "From $20,980",
+      "surgeonFee": "$16,990",
+      "asstExtrasFee": "$990",
+      "anaesthetistFee": "$3,000",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "thigh-lift",
+      "medicareNote": true
+    },
+    {
+      "title": "Arm Reduction / Arm Lift (Pair)",
+      "price": "From $14,280",
+      "surgeonFee": "$11,990",
+      "asstExtrasFee": "$790",
+      "anaesthetistFee": "$1,500",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "arm-reduction",
+      "medicareNote": true
+    },
+    {
+      "title": "Lower Body Lift (Abdominoplasty, Outer Thigh & Buttock Lift + Lipo to Thighs, Buttocks & Flanks)",
+      "price": "From $30,480",
+      "surgeonFee": "$24,990",
+      "asstExtrasFee": "$1,490",
+      "anaesthetistFee": "$4,000",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "body-lift",
+      "medicareNote": true
+    },
+    {
+      "title": "Upper Body Lift (Upper Back Folds, Underarm Folds & Lipo to Back and Side of Chest)",
+      "price": "From $23,780",
+      "surgeonFee": "$19,990",
+      "asstExtrasFee": "$1,290",
+      "anaesthetistFee": "$2,500",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "braline-backlift",
+      "medicareNote": true
+    },
+    {
+      "title": "Abdominal 6-Pack Etching with Liposculpture",
+      "price": "From $16,290",
+      "surgeonFee": "$14,990",
+      "anaesthetistFee": "$1,300",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "liposuction"
+    },
+    {
+      "title": "High Definition Liposuction with Fat Grafts to Pec, Deltoid & Biceps",
+      "price": "From $22,480",
+      "surgeonFee": "$19,990",
+      "asstExtrasFee": "$990",
+      "anaesthetistFee": "$1,500",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "liposuction"
+    },
+    {
+      "title": "Buttock Implants / Buttock Reshaping",
+      "price": "From $25,790",
+      "surgeonFee": "$19,990",
+      "asstExtrasFee": "$3,600",
+      "anaesthetistFee": "$2,200",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "buttock-implant"
+    },
+    {
+      "title": "Buttock Augmentation with Fat Transfer (Hip Dip Filling)",
+      "price": "From $20,180",
+      "surgeonFee": "$16,990",
+      "asstExtrasFee": "$690",
+      "anaesthetistFee": "$2,500",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "buttock-reshaping"
+    },
+    {
+      "title": "Buttock Lift",
+      "price": "From $28,280",
+      "surgeonFee": "$24,990",
+      "asstExtrasFee": "$790",
+      "anaesthetistFee": "$2,500",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "buttock-reshaping",
+      "medicareNote": true
+    },
+    {
+      "title": "Calf Implants",
+      "price": "From $26,490",
+      "surgeonFee": "$19,990",
+      "asstExtrasFee": "$4,000",
+      "anaesthetistFee": "$2,500",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "calf-implants"
+    },
+    {
+      "title": "Biceps Implants",
+      "price": "From $21,090",
+      "surgeonFee": "$15,990",
+      "asstExtrasFee": "$2,600",
+      "anaesthetistFee": "$2,500",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you."
+    },
+    {
+      "title": "Triceps Implants",
+      "price": "From $24,090",
+      "surgeonFee": "$18,990",
+      "asstExtrasFee": "$2,600",
+      "anaesthetistFee": "$2,500",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you."
+    },
+    {
+      "title": "Body Lift",
+      "price": "From $28,984",
+      "surgeonFee": "$24,990",
+      "asstExtrasFee": "$1,490",
+      "anaesthetistFee": "$2,504",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "body-lift",
+      "medicareNote": true
+    }
+  ]
+}

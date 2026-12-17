@@ -1,0 +1,144 @@
+{
+  "order": 1,
+  "category": "breast",
+  "shortLabel": "Breast Surgery",
+  "title": "Breast Surgery Pricing",
+  "metaDescription": "Breast surgery pricing guide for breast augmentation, breast reduction, breast lift, implant removal and replacement, nipple surgery and gynaecomastia with Dr Mark Kohout.",
+  "lead": "Transparent pricing guide for breast augmentation, breast reduction, breast lift, implant removal or replacement and nipple surgery in Sydney and Orange.",
+  "intro": "Indicative inclusive starting prices in AUD for breast procedures performed by Dr Mark Kohout (combining surgeon fee, assistant/extras and anaesthetist fee; hospital fees not included). Following your consultation, you will receive an itemised written quote.",
+  "medicareNote": "Some breast procedures—such as breast reduction for documented neck, shoulder or back pain, medically necessary implant removal, or eligible mastopexy/gynaecomastia cases—may qualify for a Medicare item number and partial private health insurance rebate when strict clinical criteria are met. A GP referral is required for Medicare assessment, and an out-of-pocket cost still applies.",
+  "medicareProcedureSlugs": [
+    "breast-reduction",
+    "breast-implant-removal",
+    "breast-implant-removal-and-replacement",
+    "gynaecomastia"
+  ],
+  "priceItems": [
+    {
+      "title": "Breast Augmentation",
+      "price": "From $12,790",
+      "surgeonFee": "$9,490",
+      "asstExtrasFee": "$2,200",
+      "anaesthetistFee": "$1,100",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "breast-implants",
+      "showGuide": true
+    },
+    {
+      "title": "Breast Reduction",
+      "price": "From $20,280",
+      "surgeonFee": "$16,990",
+      "asstExtrasFee": "$890",
+      "anaesthetistFee": "$2,400",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "breast-reduction",
+      "showGuide": true,
+      "medicareNote": true
+    },
+    {
+      "title": "Breast Lift – Mastopexy",
+      "price": "From $20,280",
+      "surgeonFee": "$16,990",
+      "asstExtrasFee": "$890",
+      "anaesthetistFee": "$2,400",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "breast-lift",
+      "showGuide": true,
+      "medicareNote": true
+    },
+    {
+      "title": "Breast Lift with Implants – Mastopexy / Augmentation",
+      "price": "From $24,290",
+      "surgeonFee": "$18,990",
+      "asstExtrasFee": "$2,900",
+      "anaesthetistFee": "$2,400",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "breast-lift-with-implants",
+      "showGuide": true
+    },
+    {
+      "title": "Remove Implants",
+      "price": "From $13,290",
+      "surgeonFee": "$11,990",
+      "anaesthetistFee": "$1,300",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "breast-implant-removal",
+      "showGuide": true,
+      "medicareNote": true
+    },
+    {
+      "title": "Remove & Replace Implants",
+      "price": "From $17,190",
+      "surgeonFee": "$12,990",
+      "asstExtrasFee": "$2,900",
+      "anaesthetistFee": "$1,300",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "breast-implant-removal-and-replacement",
+      "showGuide": true,
+      "medicareNote": true
+    },
+    {
+      "title": "Areola Reduction (Donut Type)",
+      "price": "From $7,900",
+      "surgeonFee": "$7,900",
+      "asstExtrasFee": "$0",
+      "anaesthetistFee": "$0",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "showGuide": false,
+      "medicareNote": true
+    },
+    {
+      "title": "Areola Reduction (Lollipop Type)",
+      "price": "From $14,980",
+      "surgeonFee": "$12,900",
+      "asstExtrasFee": "$690",
+      "anaesthetistFee": "$1,390",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "showGuide": false,
+      "medicareNote": true
+    },
+    {
+      "title": "Inverted Nipple Correction",
+      "price": "From $5,990",
+      "surgeonFee": "$5,990",
+      "asstExtrasFee": "$0",
+      "anaesthetistFee": "$0",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "showGuide": false,
+      "medicareNote": true
+    },
+    {
+      "title": "Nipple Reduction (Shortening)",
+      "price": "From $5,590",
+      "surgeonFee": "$5,590",
+      "asstExtrasFee": "$0",
+      "anaesthetistFee": "$0",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. Hospital costs are out of Dr Kohout’s control so we cannot publish accurate estimates, but our staff will liaise with the hospital on your behalf and obtain a detailed hospital quote for you.",
+      "procedureSlug": "nipple-reduction",
+      "showGuide": false
+    },
+    {
+      "title": "Male Breast Reduction / Gynaecomastia Correction",
+      "price": "From $11,200",
+      "surgeonFee": "$9,900",
+      "anaesthetistFee": "$1,300",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "procedureSlug": "gynaecomastia",
+      "showGuide": true,
+      "medicareNote": true
+    },
+    {
+      "title": "Breast Revision Surgery",
+      "price": "POA",
+      "anaesthetistFee": "$1,300",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "showGuide": true,
+      "medicareNote": true
+    }
+  ],
+  "categoryTermsTitle": "Breast Surgery Terms",
+  "categoryTerms": [
+    "Breast Augmentation price doesn’t cover correction for Tubular Breasts.",
+    "Price valid for Breast Augmentations that do not involve correction of Breast Ptosis, Constricted Breast, Breast Asymmetry, Re-implantation or Crescent Lifts."
+  ]
+}

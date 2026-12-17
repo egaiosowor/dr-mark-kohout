@@ -1,0 +1,27 @@
+{
+  "order": 4,
+  "category": "skin",
+  "shortLabel": "Skin Surgery",
+  "title": "Skin Surgery Pricing",
+  "metaDescription": "Guide to scar revision and skin cancer removal surgery costs with Specialist Plastic Surgeon Dr Mark Kohout in Sydney and Orange.",
+  "lead": "Clear starting price guidance for scar revision and skin cancer removal procedures in Sydney and Orange.",
+  "intro": "Indicative inclusive starting prices in AUD for skin procedures performed by Dr Mark Kohout (hospital fees not included). Following assessment in consultation, you will receive an itemised written quote.",
+  "medicareNote": "Medically necessary skin cancer excisions and certain reconstructive scar revisions may qualify for a Medicare item number and private health fund cover where clinical criteria are met. Eligibility is assessed individually during consultation.",
+  "medicareProcedureSlugs": [],
+  "priceItems": [
+    {
+      "title": "Scar Revision",
+      "price": "From $1,290",
+      "surgeonFee": "$1,290",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "medicareNote": true
+    },
+    {
+      "title": "Skin Cancer Removal (Range)",
+      "price": "From $1,290",
+      "surgeonFee": "$1,290",
+      "description": "Starting price is included as a guide only. An accurate quote and itemised financial consent will be provided during your consultation. This price includes the surgeon’s fee, anaesthetist and, where applicable, assistant’s fee and extras. If an item number applies in your case and you are covered by a private health insurance policy, your hospital costs may be covered by your health fund. Please check with your fund to confirm.",
+      "medicareNote": true
+    }
+  ]
+}
