@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Section from './ui/Section.astro';
+import Button from './ui/Button.astro';
+import BlogCard from './BlogCard.astro';
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+{posts.length > 0 && (
+  <Section class="border-t border-champagne/40">
+    <div class="grid grid-cols-[1fr_auto] items-end gap-x-6 gap-y-12 max-[640px]:grid-cols-1 max-[640px]:gap-y-8">
+      <h2 data-reveal="up" class="m-0">Recent articles</h2>
+      <div class="col-span-full grid grid-cols-3 gap-6 max-[960px]:grid-cols-2 max-[640px]:grid-cols-1">
+        {posts.map((p, i) => <BlogCard post={p} delay={`${(0.08 + i * 0.1).toFixed(2)}s`} />)}
+      </div>
+      <div data-reveal="up" class="col-start-2 row-start-1 [--d:.1s] max-[640px]:col-start-1 max-[640px]:row-start-auto max-[640px]:justify-self-center">
+        <Button href="/blog" variant="ghost">View all articles</Button>
+      </div>
+    </div>
+  </Section>
+)}

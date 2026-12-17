@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/ui/Section.astro';
+import BlogCard from '../../components/BlogCard.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const searchable = (p: (typeof posts)[number]) =>
+  `${p.data.title} ${p.data.author} ${p.data.summary} ${p.body ?? ''}`.toLowerCase().replace(/\s+/g, ' ');
+---
+<Base title="Blog">
+  <Section>
+    <div class="mb-16 flex flex-wrap items-end justify-between gap-6 max-[800px]:mb-12">
+      <div>
+        <h1 data-reveal="up" class="m-0 mb-3 text-[clamp(2.2rem,4vw,3.1rem)]">Patient education</h1>
+        <p data-reveal="up" class="m-0 max-w-[560px] text-muted [--d:.08s]">
+          Articles and guidance on cosmetic and reconstructive plastic surgery.
+        </p>
+      </div>
+
+      <div data-reveal="up" class="relative w-full max-w-[460px] shrink-0 [--d:.14s]">
+        <label for="blog-search" class="sr-only">Search blog articles</label>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted"
+        >
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          id="blog-search"
+          type="search"
+          placeholder="Search articles..."
+          autocomplete="off"
+          class="w-full rounded-xl border border-champagne bg-white py-3.5 pr-11 pl-12 font-body text-[1rem] text-charcoal placeholder:text-muted focus:border-teal focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+        />
+        <button
+          id="blog-search-clear"
+          type="button"
+          aria-label="Clear search"
+          hidden
+          class="absolute top-1/2 right-3.5 -translate-y-1/2 cursor-pointer border-0 bg-transparent px-1.5 text-xl leading-none text-muted hover:text-navy"
+        >
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <div id="blog-list" class="grid grid-cols-3 gap-6 max-[960px]:grid-cols-2 max-[640px]:grid-cols-1">
+      {posts.map((p, i) => (
+        <BlogCard post={p} searchText={searchable(p)} delay={`${((i % 3) * 0.08).toFixed(2)}s`} />
+      ))}
+    </div>
+
+    <p id="blog-empty" hidden class="m-0 py-10 text-muted">
+      No articles found matching your search.
+    </p>
+  </Section>
+</Base>
+
+<script>
+  const input = document.getElementById('blog-search') as HTMLInputElement | null;
+  const clearBtn = document.getElementById('blog-search-clear') as HTMLButtonElement | null;
+  const emptyEl = document.getElementById('blog-empty');
+  const items = Array.from(document.querySelectorAll<HTMLElement>('#blog-list > [data-blog-card]'));
+
+  const filter = () => {
+    if (!input) return;
+    const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let visible = 0;
+
+    for (const item of items) {
+      const text = item.dataset.search ?? '';
+      const match = terms.every((t) => text.includes(t));
+      item.hidden = !match;
+      if (match) {
+        visible++;
+        if (terms.length > 0) item.classList.add('in');
+      }
+    }
+
+    if (clearBtn) clearBtn.hidden = input.value.length === 0;
+    if (emptyEl) emptyEl.hidden = visible > 0;
+  };
+
+  if (input) {
+    const initial = new URLSearchParams(window.location.search).get('q');
+    if (initial) {
+      input.value = initial;
+      filter();
+    }
+    input.addEventListener('input', filter);
+    clearBtn?.addEventListener('click', () => {
+      input.value = '';
+      filter();
+      input.focus();
+    });
+  }
+</script>

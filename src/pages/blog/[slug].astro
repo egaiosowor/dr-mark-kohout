@@ -1,0 +1,65 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Section from '../../components/ui/Section.astro';
+import Prose from '../../components/ui/Prose.astro';
+import Button from '../../components/ui/Button.astro';
+import BlogCard from '../../components/BlogCard.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props as { post: CollectionEntry<'blog'> };
+const { Content } = await render(post);
+const formattedDate = post.data.date.toLocaleDateString('en-AU', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+const morePosts = (await getCollection('blog'))
+  .filter((p) => p.id !== post.id)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+<Base overlay title={post.data.title} description={post.data.summary}>
+  <PageHead
+    eyebrow={formattedDate}
+    eyebrowPill
+    title={post.data.title}
+    lead={post.data.summary}
+    image="/hush-naidoo-jade-photography-yo01Z-9HQAw-unsplash.webp"
+    centered
+  />
+  <Section>
+    <div class="mx-auto max-w-[780px]">
+      <a
+        href="/blog"
+        data-reveal="fade"
+        class="mb-6 inline-flex items-center gap-2 font-sub text-[0.88rem] font-semibold text-navy no-underline transition-colors duration-200 hover:text-teal"
+      >
+        <span aria-hidden="true">&larr;</span>
+        Back to Blog
+      </a>
+      <div data-reveal="fade" class="[--d:.1s]">
+        <Prose class="[&>:first-child]:mt-0 [&>:first-child_img]:mt-0">
+          <Content />
+        </Prose>
+      </div>
+    </div>
+  </Section>
+  {morePosts.length > 0 && (
+    <Section tone="alt">
+      <div class="grid grid-cols-[1fr_auto] items-end gap-x-6 gap-y-10 max-[640px]:grid-cols-1 max-[640px]:gap-y-8">
+        <h2 data-reveal="up" class="m-0">Keep reading</h2>
+        <div class="col-span-full grid grid-cols-3 gap-6 max-[960px]:grid-cols-2 max-[640px]:grid-cols-1">
+          {morePosts.map((p, i) => <BlogCard post={p} delay={`${(0.08 + i * 0.1).toFixed(2)}s`} />)}
+        </div>
+        <div data-reveal="up" class="col-start-2 row-start-1 [--d:.1s] max-[640px]:col-start-1 max-[640px]:row-start-auto max-[640px]:justify-self-center">
+          <Button href="/blog" variant="ghost">View all articles</Button>
+        </div>
+      </div>
+    </Section>
+  )}
+</Base>

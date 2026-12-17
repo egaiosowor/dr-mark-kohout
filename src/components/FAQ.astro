@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import Section from './ui/Section.astro';
+import Eyebrow from './ui/Eyebrow.astro';
+
+const faqEntries = (await getCollection('faqs'))
+  .filter((f) => f.data.category === 'top-questions')
+  .sort((a, b) => a.data.order - b.data.order);
+const faqs = await Promise.all(
+  faqEntries.map(async (f) => ({
+    question: f.data.question,
+    Content: (await render(f)).Content,
+  }))
+);
+---
+<Section tone="alt" inner="grid grid-cols-[1fr_1.3fr] gap-16 max-[800px]:grid-cols-1 max-[800px]:gap-6">
+  <div>
+    <Eyebrow>Common questions</Eyebrow>
+    <h2>Frequently asked questions</h2>
+    <p>Straightforward answers to what patients ask most.</p>
+  </div>
+  <div>
+    {faqs.map(({ question, Content }) => (
+      <details class="group border-b border-champagne py-[18px]">
+        <summary class="flex cursor-pointer list-none justify-between font-sub font-semibold text-navy after:text-[1.4rem] after:leading-none after:text-teal after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">{question}</summary>
+        <div><Content /></div>
+      </details>
+    ))}
+  </div>
+</Section>

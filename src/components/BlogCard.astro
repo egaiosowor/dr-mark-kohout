@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  searchText?: string;
+  delay?: string;
+}
+const { post, searchText, delay } = Astro.props;
+const formattedDate = post.data.date.toLocaleDateString('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+});
+---
+<article
+  data-blog-card
+  data-search={searchText}
+  data-reveal="up"
+  style={delay ? `--d:${delay}` : undefined}
+  class="flex flex-col"
+>
+  <a
+    href={`/blog/${post.id}`}
+    class="group flex h-full flex-col no-underline"
+  >
+    <div class="aspect-video w-full overflow-hidden rounded-2xl bg-[linear-gradient(140deg,var(--color-alabaster),var(--color-champagne))]">
+      {post.data.image && (
+        <img
+          src={post.data.image}
+          alt={post.data.title}
+          loading="lazy"
+          class="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+        />
+      )}
+    </div>
+    <div class="flex flex-1 flex-col pt-4">
+      <h3 class="m-0 mb-3 font-sub text-[1.12rem] font-semibold leading-[1.38] text-navy transition-colors duration-200 group-hover:text-teal">
+        {post.data.title}
+      </h3>
+      <p class="m-0 mt-auto text-[0.85rem] text-muted">
+        {formattedDate}
+      </p>
+    </div>
+  </a>
+</article>
